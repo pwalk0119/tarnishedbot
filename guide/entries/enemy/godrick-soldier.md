@@ -2,9 +2,9 @@
 title: Godrick Soldier
 type: enemy
 region: Limgrave
-aliases: [Godrick's Soldier, Soldier of Godrick]
+aliases: [Godrick's Soldier]
 tags: [human, common, early-game]
-related: [Gatefront Ruins, Stormgate, Stormveil Castle]
+related: [Gatefront Ruins, Stormgate, Stormveil Castle, Soldier of Godrick]
 status: draft
 source: original
 ---
@@ -19,8 +19,8 @@ They're the most common human enemy in Limgrave and Stormveil.
 - Gatefront Ruins camp
 - Stormgate and Stormveil Castle
 - Patrols and camps around Limgrave and the Weeping Peninsula
-- One fights you at the end of the Cave of Knowledge, the optional tutorial dungeon reached
-  from the Stranded Graveyard. It's the first human enemy many players fight.
+- The boss of the Cave of Knowledge is a different enemy with his own stats and no drops.
+  See [Soldier of Godrick].
 
 ## Stats
 

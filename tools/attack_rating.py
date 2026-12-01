@@ -274,6 +274,37 @@ class AttackRating(BaseModel):
         return getattr(self, damage_type)
 
 
+def answer_lines(ar: AttackRating) -> list[str]:
+    """The number lines of a reply, ready to copy, so the model can't misquote them."""
+    lines = []
+    for damage in DAMAGE_TYPES:
+        d = ar.line(damage)
+        if not (d.base or d.total):
+            continue
+        sign = "-" if d.bonus < 0 else "+"
+        line = f"{damage.capitalize()}: {d.base} {sign} {abs(d.bonus)} = {d.total}"
+        if d.base + d.bonus != d.total:
+            line += " (rounded down separately)"
+        lines.append(line)
+    labels = {"sorcery": "Sorcery Scaling", "incantation": "Incant Scaling"}
+    for kind, spell in ar.spell_scaling.items():
+        note = " (penalty: requirement not met)" if spell.penalized_by else ""
+        lines.append(f"{labels[kind]}: {spell.value}{note}")
+    if ar.assumed_stats:
+        # A stat that matters gets a class minimum, and no class minimum equals NEUTRAL_STAT.
+        neutral = [s for s, v in ar.assumed_stats.items() if v == NEUTRAL_STAT]
+        for stat, value in ar.assumed_stats.items():
+            if stat not in neutral:
+                lines.append(
+                    f"Assumed {value} {stat.capitalize()}, the lowest starting value. "
+                    "It scales this weapon, so a higher value raises the AR."
+                )
+        if neutral:
+            names = ", ".join(s.capitalize() for s in neutral)
+            lines.append(f"Assumed {NEUTRAL_STAT} {names}: no effect on this weapon's AR.")
+    return lines
+
+
 # ------------------------------------------------------------------------ curve
 
 

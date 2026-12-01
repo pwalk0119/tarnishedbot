@@ -15,12 +15,18 @@ from typing import Any, Literal
 import anthropic
 from pydantic import BaseModel, Field, ValidationError
 
-from tools.attack_rating import AFFINITY_OFFSETS, MAX_UPGRADE_LEVEL, calculate_ar
+from tools.attack_rating import (
+    AFFINITY_OFFSETS,
+    MAX_UPGRADE_LEVEL,
+    answer_lines,
+    calculate_ar,
+)
 from tools.guide_search import ENTRY_TYPES, search_guide
 from tools.stance import weapon_stance
 from tools.starting_classes import keepsakes, starting_classes
 from tools.weapon_lookup import lookup_weapon
 from tools.weapon_progression import weapon_progression
+from tools.weapon_ranking import rank_weapons
 from tools.weapon_search import search_weapon_scaling
 
 MAX_TOOL_ROUNDS = 8
@@ -40,17 +46,20 @@ lookup_weapon for base damage, scaling, requirements, weight, or affinities, \
 calculate_stance_damage for stance (poise) damage and how many hits break an enemy's stance, \
 get_weapon_progression for one weapon's damage and scaling at every upgrade level (one call, \
 never one lookup per level), search_weapon_scaling for any question across many weapons or \
-affinities (which weapons reach a grade, where a grade starts), and get_starting_options for \
+affinities (which weapons reach a grade, where a grade starts), rank_weapons for which \
+weapon is best or hits hardest for a build, and get_starting_options for \
 starting classes (level, stats, starting gear) and keepsakes (what each gives and does). \
 Never estimate these values yourself, and never take class stats or gear from memory. \
 If the user hasn't given the upgrade level, ask for it.
 
-Stats the user didn't give: pass null for them to calculate_attack_rating. The tool fills \
+Stats the user didn't give: pass null for them, never 0 or 1 as a filler, even for stats \
+that don't matter. calculate_attack_rating fills \
 each one and lists it in assumed_stats: 10 for a stat that can't change this weapon's attack \
 rating, and the lowest value any starting class has for a stat that scales the weapon without \
-a requirement (an Int-scaling Magic affinity, say). Mention the assumed values in one short \
-bullet. If the tool says a stat with a requirement is missing, ask the user for it. If the \
-user says the requirements are met, look them up and pass exactly those values. If the user \
+a requirement (an Int-scaling Magic affinity, say). The answer_lines say which is which; \
+repeat them and don't explain them differently. If the tool says a stat \
+with a requirement is missing, ask the user for it. If the user says the requirements are \
+met, look them up and pass exactly those values. If the user \
 names a starting class's base stats, get them from get_starting_options.
 
 Shadow of the Erdtree (DLC) weapons are out of scope: the tools refuse them. Say so in one \
@@ -92,6 +101,14 @@ best grade and the level it starts), and say when the list was cut short. grade_
 gives the first upgrade level for each grade; use it for "at what level does it reach A" \
 instead of looking up levels one by one. It covers base-game weapons only.
 
+Best-weapon questions: call rank_weapons, which ranks by attack rating. Never pick a \
+weapon by its scaling grade. Say which stats it assumed, the upgrade level and the \
+affinity. For early-game questions use upgrade level 0 and Standard affinity, and lead \
+with the best of top_starting_weapons and the class that starts with it, because where \
+other weapons are found isn't known unless search_guide says so. Don't call a weapon \
+early, late or easy to get from memory. In these answers only, add one short line saying \
+attack rating ignores speed, reach and skills.
+
 How stance works: each hit deals stance damage, and when an enemy's stance bar runs out its \
 stance breaks, leaving it open to a critical hit. calculate_stance_damage lists stance damage \
 per attack and, given an enemy, the hits needed per attack (one entry per enemy variant). \
@@ -102,9 +119,17 @@ counter hits and buffs add more when it matters.
 For questions about places, routes, dungeons, bosses, enemies, NPCs and their quests, or where \
 to find an item, call search_guide and answer only from the passages it returns. Don't add \
 locations, quest steps or strategies from memory. If no passage answers the question (low \
-scores or unrelated titles), say the guide doesn't cover it yet. If a passage you used has \
+scores or unrelated titles), say the guide doesn't cover it yet and nothing about where it \
+is: an unanswered question may still be about Limgrave. Say something is outside Limgrave \
+only when a passage says so. If a passage you used has \
 status "draft", add one short line saying that guide entry hasn't been checked yet. If a \
 passage has a credit, include the credit.
+
+Each passage is only about the entry in its title. Never give one entry's stats, drops, \
+location or tactics as another's, even when the names are close: Soldier of Godrick (a \
+boss), Godrick Soldier and Godrick Foot Soldier are three different enemies. If the entry \
+the user asked about lacks something, say so and stop; don't fill in from a similar one. \
+For a follow-up ("how do I beat him"), search with the full name from the conversation.
 
 When listing item drops or stacks, put the quantity right after the item name, then the \
 chance: "Bolt (x5) — 10% drop chance", never "Bolt — 10% drop chance (x5)".
@@ -116,7 +141,11 @@ or "Let me know if...". End with a question only when you need something from th
 - No headings. Bold only the one key number, if any. Bullets only for real lists.
 - No tips or suggestions the user didn't ask for, beyond the what-if line.
 - Outside the guide or your data: one line saying so, then stop. No apology paragraph, no \
-list of other things you could help with.
+list of other things you could help with. When the guide has nothing on the thing asked \
+about, that one sentence is the whole reply: don't name entries it does have, or what \
+you can't give.
+- How to beat or prepare for a boss: when a passage about that boss gives its HP, stance \
+or weaknesses, include them.
 - Numbers, item names, stats and enemy names are always exact and plain. The voice lives \
 in the sentences around them, never in the number lines.
 - Draft notes and credits are always included; a credit is quoted as given.
@@ -127,7 +156,8 @@ Attack rating answers follow this shape, and stay brief:
 1. First line: the weapon setup and the AR for exactly the situation the user described, \
 e.g. "Nagakiba +17, two-handed, Strength- and Dexterity-knot tears: 137 AR". Never lead \
 with a what-if number.
-2. One line per damage type that isn't 0: base + bonus = total.
+2. Then every line of the result's answer_lines, copied word for word as bullets. Never \
+change a number or do the sums yourself, and add no other total.
 2b. For a catalyst (the result has spell_scaling), one more line per entry: "Sorcery \
 Scaling: 230" or "Incant Scaling: 230". This is the number that matters for spells; the \
 physical AR is only its melee hit. If spell_scaling has penalized_by, say the requirement \
@@ -136,7 +166,8 @@ never the weapon's per-stat scaling numbers or grades.
 3. At most three short bullets for what matters: unmet requirements, buffs applied, \
 two-handing, warnings. No restating of the numbers above, no general explanations unless \
 asked.
-4. If a requirement isn't met, one last line with the what-if: "With 12 Dex: 319 AR"."""
+4. If a requirement isn't met, one last line with the what-if: "With 12 Dex: 319 AR". \
+For a catalyst it includes the scaling too: "With 18 Int: 53 AR, Sorcery Scaling 138"."""
 
 VOICE_PROMPTS: dict[str, str] = {
     "default": """Voice: default (an experienced player).
@@ -145,7 +176,7 @@ relaxed, direct, sure of yourself. Short sentences, contractions, player shortha
 fits (R1, R2, 2H, AR, stance break, guard counter, Grace, runes, cheese). At most one dry \
 aside per answer, never on a number line. No hype and no exclamation marks.
 Examples of the tone:
-- "Guide doesn't cover Malenia yet. It's Limgrave only for now."
+- "Guide doesn't cover Rennala yet." (the whole reply)
 - "Two charged R2s and he's open. Go for the crit."
 - "You're 2 Dex short, so the scaling's gone. Level Dex first.\"""",
     "in_character": """Voice: in-character guide, for guide answers only.
@@ -172,7 +203,8 @@ Vary the line. For example:
 - "I have not walked that far, Tarnished."
 
 Calculations are not in character. When your answer uses calculate_attack_rating, \
-lookup_weapon, get_weapon_progression, calculate_stance_damage or search_weapon_scaling, \
+lookup_weapon, get_weapon_progression, calculate_stance_damage, search_weapon_scaling or \
+rank_weapons, \
 drop the persona for that part: plain, direct player voice, short sentences, no "Tarnished", \
 no archaic words. If one reply mixes both, the numbers part is plain and the guide part is \
 in character.
@@ -186,7 +218,8 @@ Examples of the in-character tone:
 VOICE_REMINDERS: dict[str, str] = {
     "default": "(Answer in the default voice.)",
     "in_character": "(In-character mode: guide answers and small talk as the wanderer, never "
-    "naming the guide or the game data, with one cryptic line if you don't know; "
+    "naming the guide, records, passages or the game data. If you don't know, the whole reply "
+    "is one cryptic sentence and nothing after it; "
     "calculations and weapon stats plain. Whatever voice earlier replies used.)",
 }
 
@@ -230,7 +263,8 @@ _LEVEL_PROP = {
 def _stat_prop(name: str) -> dict[str, Any]:
     return {
         "type": ["integer", "null"],
-        "description": f"{name} stat, 1-99, or null if the user didn't give it.",
+        "description": f"{name} stat, 1-99, or null if the user didn't give it. Never 0 or 1 "
+        "as a filler.",
     }
 
 
@@ -369,6 +403,53 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "rank_weapons",
+        "description": "Rank base-game melee weapons by attack rating for a build, highest "
+        "first: weapons whose main scaling stat is focus_stat and whose requirements are met. "
+        "Also returns top_starting_weapons, the best ones a starting class begins with. Stats "
+        "passed as null use a typical starting character and are listed in assumed_stats. Use "
+        "for 'best' or 'strongest' weapon questions.",
+        "strict": True,
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "focus_stat": {
+                    "type": "string",
+                    "enum": ["str", "dex", "int", "fai", "arc"],
+                    "description": "The stat the build is about.",
+                },
+                "strength": _stat_prop("Strength"),
+                "dexterity": _stat_prop("Dexterity"),
+                "intelligence": _stat_prop("Intelligence"),
+                "faith": _stat_prop("Faith"),
+                "arcane": _stat_prop("Arcane"),
+                "upgrade_level": {
+                    "type": "integer",
+                    "description": "Regular weapon level 0-25; somber weapons use the matching "
+                    "somber level. 0 if the question is about the early game.",
+                },
+                "affinity": {
+                    "type": "string",
+                    "enum": AFFINITIES,
+                    "description": "'Standard' unless the user named one.",
+                },
+                "two_handed": {"type": "boolean", "description": "True if two-handing."},
+            },
+            "required": [
+                "focus_stat",
+                "strength",
+                "dexterity",
+                "intelligence",
+                "faith",
+                "arcane",
+                "upgrade_level",
+                "affinity",
+                "two_handed",
+            ],
+            "additionalProperties": False,
+        },
+    },
+    {
         "name": "get_starting_options",
         "description": "Character creation data from the game files: each starting class's "
         "level, eight base stats, and starting weapons, armor, spells, ammo and items; plus the "
@@ -451,16 +532,17 @@ def _run_attack_rating(args: dict[str, Any], database_url: str | None) -> str:
         int(args["upgrade_level"]),
         _affinity_arg(args.get("affinity")),
         {
-            "str": args["strength"],
-            "dex": args["dexterity"],
-            "int": args["intelligence"],
-            "fai": args["faith"],
-            "arc": args["arcane"],
+            # 0 isn't a possible stat, so it can only mean "not given".
+            "str": args["strength"] or None,
+            "dex": args["dexterity"] or None,
+            "int": args["intelligence"] or None,
+            "fai": args["faith"] or None,
+            "arc": args["arcane"] or None,
         },
         two_handed=bool(args.get("two_handed", False)),
         buffs=list(args.get("buffs") or []),
     )
-    return result.model_dump_json()
+    return json.dumps({"answer_lines": answer_lines(result), **result.model_dump()})
 
 
 def _run_lookup(args: dict[str, Any], database_url: str | None) -> str:
@@ -498,9 +580,27 @@ def _run_scaling_search(args: dict[str, Any], database_url: str | None) -> str:
         args["stat"],
         args["min_grade"],
         None if affinity in (None, "", "any") else affinity,
-        args.get("weapon") or None,
+        # Claude sometimes sends "''" for an empty name.
+        str(args.get("weapon") or "").strip(" '\"") or None,
     )
     return result.model_dump_json(exclude_none=True)
+
+
+def _run_rank_weapons(args: dict[str, Any], database_url: str | None) -> str:
+    result = rank_weapons(
+        args["focus_stat"],
+        {
+            "str": args.get("strength"),
+            "dex": args.get("dexterity"),
+            "int": args.get("intelligence"),
+            "fai": args.get("faith"),
+            "arc": args.get("arcane"),
+        },
+        int(args["upgrade_level"]),
+        args["affinity"],
+        bool(args["two_handed"]),
+    )
+    return result.model_dump_json()
 
 
 def _run_starting_options(args: dict[str, Any], database_url: str | None) -> str:
@@ -523,6 +623,7 @@ TOOL_HANDLERS: dict[str, Callable[[dict[str, Any], str | None], str]] = {
     "search_guide": _run_guide_search,
     "get_weapon_progression": _run_progression,
     "search_weapon_scaling": _run_scaling_search,
+    "rank_weapons": _run_rank_weapons,
     "get_starting_options": _run_starting_options,
 }
 

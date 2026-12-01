@@ -112,6 +112,7 @@ def entry_chunks(path: Path, meta: dict, sections: dict[str, str], root: Path) -
         "status": str(meta.get("status", "")),
         "source": str(meta.get("source", "original")),
         "path": rel,
+        "aliases": "|".join(str(a) for a in meta.get("aliases") or []),
     }
     # Aliases and tags go in the first chunk so searches by nickname still find it.
     extra = [str(a) for a in meta.get("aliases") or []] + [str(t) for t in meta.get("tags") or []]

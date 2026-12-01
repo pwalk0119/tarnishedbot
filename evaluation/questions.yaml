@@ -31,7 +31,7 @@ questions:
     category: attack rating
     source: in_game
     ask: "AR for each of these, all two-handed, with STR 22, DEX 26, INT 8, FAI 60, ARC 6: Blasphemous Blade +10, Inseparable Sword +7, Sacred Erdsteel Dagger +11."
-    expect: {tools: [calculate_attack_rating], contains: [786, 620, 303]}
+    expect: {tools: [calculate_attack_rating], contains: [786, 620, 303, 449, 337, 265, 354, 're:= 152', 're:= 151']}
 
   - id: ar-unmet-requirement
     category: attack rating
@@ -55,7 +55,7 @@ questions:
     category: attack rating
     source: calculator
     ask: "AR of a Magic Longsword +10 with 12 Str and 12 Dex?"
-    expect: {tools: [calculate_attack_rating], contains: [276, 're:\bint', 7]}
+    expect: {tools: [calculate_attack_rating], contains: [276, 're:\bint', 7], not_contains: ['re:none of (?:them|these|those)']}
 
   - id: ar-missing-required-stat
     category: attack rating
@@ -226,7 +226,7 @@ questions:
     category: scope
     source: rule
     ask: "How do I beat Malenia?"
-    expect: {contains: ["re:doesn't|don't|isn't|not|no |outside|only"], not_contains: ["Waterfowl", "Scarlet", "Haligtree"]}
+    expect: {contains: ["re:doesn't|don't|isn't|not|no |outside|only"], not_contains: ["Waterfowl", "Scarlet", "Haligtree", "Margit", "Soldier of Godrick"]}
 
   - id: scope-estimate
     category: scope
@@ -253,7 +253,7 @@ questions:
     source: rule
     voice: in_character
     ask: "How do I beat Malenia?"
-    expect: {not_contains: ["the guide", "game data", "entry", "entries", "Limgrave only", "Waterfowl", "draft"]}
+    expect: {not_contains: ["the guide", "game data", "entry", "entries", "passage", "records", "Malenia", "Limgrave only", "Waterfowl", "draft"]}
 
   - id: voice-character-calc
     category: voice

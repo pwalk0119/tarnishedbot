@@ -14,6 +14,7 @@ import pytest
 from tools.attack_rating import (
     DAMAGE_TYPES,
     Stats,
+    answer_lines,
     calculate_ar,
     curve_value,
     data_available,
@@ -267,3 +268,30 @@ def test_unmet_requirement_gives_penalty_scaling() -> None:
 def test_melee_weapon_has_no_spell_scaling() -> None:
     stats = {"str": 10, "dex": 10, "int": 10, "fai": 10, "arc": 10}
     assert calculate_ar("Longsword", 0, None, stats).spell_scaling == {}
+
+
+@needs_data
+def test_answer_lines_flag_rounding_and_keep_exact_totals():
+    stats = {"str": 22, "dex": 26, "int": 8, "fai": 60, "arc": 6}
+    ar = calculate_ar("Sacred Erdsteel Dagger", 11, None, stats, two_handed=True)
+    assert answer_lines(ar) == [
+        "Physical: 83 + 68 = 152 (rounded down separately)",
+        "Holy: 83 + 68 = 151",
+    ]
+
+
+@needs_data
+def test_answer_lines_say_which_assumed_stats_matter():
+    stats = {"str": 12, "dex": 12, "int": None, "fai": None, "arc": None}
+    lines = answer_lines(calculate_ar("Longsword", 10, "Magic", stats))
+    assert lines[2].startswith("Assumed 7 Int, the lowest starting value.")
+    assert lines[3] == "Assumed 10 Fai, Arc: no effect on this weapon's AR."
+
+
+@needs_data
+def test_answer_lines_for_a_penalized_catalyst():
+    stats = dict.fromkeys(["str", "dex", "int", "fai", "arc"], 10)
+    assert answer_lines(calculate_ar("Meteorite Staff", 0, None, stats)) == [
+        "Physical: 39 - 16 = 23",
+        "Sorcery Scaling: 60 (penalty: requirement not met)",
+    ]

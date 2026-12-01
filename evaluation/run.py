@@ -173,7 +173,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", nargs="+", help="question ids")
     parser.add_argument("--category")
     parser.add_argument("--repeat", type=int, default=1)
-    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--name", help="file name for the results (default: the date and time)")
     parser.add_argument("--regrade", metavar="NAME", help="regrade a saved run; no API calls")
     args = parser.parse_args(argv)
@@ -201,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
     if not settings.anthropic_api_key:
         print("ANTHROPIC_API_KEY is not set. Add it to .env.")
         return 2
-    client = anthropic.Anthropic(api_key=settings.anthropic_api_key, max_retries=4)
+    client = anthropic.Anthropic(api_key=settings.anthropic_api_key, max_retries=10)
     now = datetime.now()
     commit = current_commit()
 

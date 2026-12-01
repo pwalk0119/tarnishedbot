@@ -17,7 +17,7 @@ import pytest
 from backend.chat import run_tool
 from pipeline.load_guide import collect_chunks, load_guide, parse_entry, split_long
 from tools import guide_search
-from tools.guide_search import credit_for, search_guide
+from tools.guide_search import credit_for, names_entry, search_guide, word_scores
 
 DIMS = 256
 
@@ -211,3 +211,32 @@ def test_run_tool_search_guide_without_index(
     monkeypatch.setenv("TARNISHEDBOT_CHROMA_PATH", str(tmp_path / "nothing"))
     out, is_error = run_tool("search_guide", {"query": "Margit", "entry_type": "boss"})
     assert is_error and "load_guide" in out
+
+
+# ------------------------------------------------------------- word matching
+
+
+def test_word_scores_favor_rare_words_and_ignore_unknown_ones() -> None:
+    texts = ["Whetstone Knife in the cellar", "A knife", "A cave of wolves"]
+    scores = word_scores("where is the whetstone knife", texts)
+    assert scores[0] == 1.0 and scores[0] > scores[1] > scores[2] == 0.0
+    # A word no text has still counts against the match.
+    assert word_scores("malenia knife", texts)[0] < 1.0
+    assert word_scores("where is the", texts) == [0.0, 0.0, 0.0]
+
+
+def test_names_entry_needs_the_words_in_order() -> None:
+    assert names_entry("how to beat Soldier of Godrick", ["Soldier of Godrick"])
+    assert not names_entry("how to beat Soldier of Godrick", ["Godrick Soldier", ""])
+    assert names_entry("Margit's weakness? margit", ["Margit"])
+
+
+def test_named_entry_beats_a_similar_one(tmp_path: Path) -> None:
+    root = tmp_path / "entries"
+    root.mkdir()
+    for title in ("Godrick Soldier", "Soldier of Godrick"):
+        text = entry(title, "enemy", "verified", {"Overview": "A soldier."})
+        (root / f"{title}.md").write_text(text, encoding="utf-8")
+    load_guide(root, tmp_path / "db", embedder=fake_embed)
+    r = search_guide("how to beat Soldier of Godrick", path=tmp_path / "db", embedder=fake_embed)
+    assert r.hits[0].title == "Soldier of Godrick"

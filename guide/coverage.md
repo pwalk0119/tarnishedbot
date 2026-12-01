@@ -63,7 +63,7 @@ Stormveil Castle is listed once, under Subregions.
 | Minor Erdtree (Limgrave) | todo |
 | Forlorn Hound Evergaol | todo |
 | Bridge of Sacrifice | todo |
-| Fort Haight | todo |
+| Fort Haight | draft |
 | Oridys's Rise | todo |
 | Forest Lookout Tower | todo |
 | Ailing Village | todo |
@@ -118,6 +118,14 @@ Stranded Graveyard is listed once, under Subregions.
 | Tibia Mariner | todo |
 | Deathbird | todo |
 
+## Bosses
+
+| Entry | Status |
+|---|---|
+| Soldier of Godrick | draft |
+| Margit, the Fell Omen | draft |
+| Godrick the Grafted | todo |
+
 ## Enemies
 
 | Entry | Status |
@@ -144,10 +152,10 @@ Stranded Graveyard is listed once, under Subregions.
 | Deer | todo |
 | Ram | todo |
 
-## Open questions
+## Notes
 
-- Main bosses (Margit, Godrick) and dungeon bosses aren't listed. Cover them inside their
-  location entries, or give each its own boss entry?
+- Main bosses get their own entries. Other dungeon bosses are covered inside their dungeon
+  entries.
 
 Limgrave has four Nomadic Merchants in the open field. The Weeping Peninsula's Isolated
 Merchant is covered under Landmarks (Isolated Merchant's Shack).
