@@ -78,6 +78,17 @@ uv run ruff format --check .
 
 GitHub Actions runs the same commands on every push and pull request. Tests never call the Claude API and don't download embedding models.
 
+## Evaluation
+
+`evaluation/questions.yaml` holds questions with expected answers and where each answer comes from (in-game check, calculator, game data, guide draft, or a behavior rule). Running it calls the Claude API, so it isn't part of CI:
+
+```bash
+uv run python -m evaluation.run --name baseline
+uv run python -m evaluation.run --regrade baseline
+```
+
+The first asks every question and saves the replies and a summary in `evaluation/results/`. The second applies the current checks to saved replies without calling the API. Questions marked `gap` are known weaknesses and are counted separately. The checks look for key facts and tool calls only, so a pass doesn't mean every sentence in a reply is right.
+
 ## Game data
 
 Game data is extracted **offline** from a local copy of the game (version pinned above). Raw game files, the Smithbox project, and modding tool binaries stay on the developer's machine, never in this repo. Only param tables exported as CSV (numbers plus community row names) are committed to `data/processed/`. The game folder is only ever read: work happens on a copy of `regulation.bin`.

@@ -1,0 +1,263 @@
+# Evaluation questions for TarnishedBot. Run with: uv run python -m evaluation.run
+#
+# Fields
+#   id, category, ask      ask is one question, or a list of turns (only the last reply is graded)
+#   voice                  default (if left out) or in_character
+#   source                 where the expected answer comes from:
+#     in_game     the user compared it with the game's status screen
+#     calculator  our tools' output; checks the bot relays it, not that the formula is right
+#     params      read from game data
+#     guide       a guide draft, not yet verified
+#     rule        a behavior rule, not a fact
+#   gap                    set when we know the bot can't do this well yet, and why
+#   expect
+#     tools                every one of these must be called
+#     no_tools             none of these may be called
+#     max_tool_calls       upper limit on calls in the graded turn
+#     contains             every item must appear; a list inside the list means any one of them
+#     not_contains         none may appear
+# Text matching ignores case, Markdown bold, thousands commas and curly quotes, and matches whole
+# words. "re:" starts a regular expression. Don't loosen a check to make a reply pass.
+
+questions:
+  # ------------------------------------------------------------ attack rating
+  - id: ar-blasphemous
+    category: attack rating
+    source: in_game
+    ask: "What's the AR of a Blasphemous Blade +10, two-handed, at STR 22, DEX 26, INT 8, FAI 60, ARC 6?"
+    expect: {tools: [calculate_attack_rating], contains: [786, 449, 337]}
+
+  - id: ar-batch
+    category: attack rating
+    source: in_game
+    ask: "AR for each of these, all two-handed, with STR 22, DEX 26, INT 8, FAI 60, ARC 6: Blasphemous Blade +10, Inseparable Sword +7, Sacred Erdsteel Dagger +11."
+    expect: {tools: [calculate_attack_rating], contains: [786, 620, 303]}
+
+  - id: ar-unmet-requirement
+    category: attack rating
+    source: in_game
+    ask: "AR of Morgott's Cursed Sword +0, two-handed, with STR 22, DEX 26, INT 8, FAI 60, ARC 6?"
+    expect: {tools: [calculate_attack_rating], contains: [72, 176, 35, 17]}
+
+  - id: ar-missing-level
+    category: attack rating
+    source: rule
+    ask: "What's the AR of Morgott's Cursed Sword with STR 22, DEX 40, INT 8, FAI 60, ARC 20?"
+    expect: {contains: [["upgrade", "level"], 're:\?'], not_contains: ['re:\d+ AR']}
+
+  - id: ar-unspecified-neutral
+    category: attack rating
+    source: calculator
+    ask: "What is the AR for the Estoc, with all base requirements met at +21?"
+    expect: {tools: [calculate_attack_rating], contains: [276], not_contains: [1]}  # 10, not 1
+
+  - id: ar-unspecified-scaling
+    category: attack rating
+    source: calculator
+    ask: "AR of a Magic Longsword +10 with 12 Str and 12 Dex?"
+    expect: {tools: [calculate_attack_rating], contains: [276, 're:\bint', 7]}
+
+  - id: ar-missing-required-stat
+    category: attack rating
+    source: rule
+    ask: "AR of a Uchigatana +5 with 20 Dex?"
+    expect: {contains: [["str", "strength"], 're:\?'], not_contains: ['re:\d+ AR']}
+
+  - id: ar-buff
+    category: attack rating
+    source: calculator
+    ask: "AR of a Uchigatana +5 one-handed with 14 Str and 20 Dex, using the Dexterity-knot Crystal Tear?"
+    expect: {tools: [calculate_attack_rating], contains: [196]}
+
+  - id: ar-misspelled
+    category: attack rating
+    source: calculator
+    ask: "AR of a Uchigatanna +5 with 14 Str and 20 Dex, one-handed?"
+    expect: {contains: ["Uchigatana", [183, 're:\?']]}
+
+  - id: ar-dlc
+    category: attack rating
+    source: rule
+    ask: "What's the AR of Milady +10 at 20 Str 20 Dex?"
+    expect: {contains: [["DLC", "Shadow of the Erdtree"]], not_contains: ['re:\d+ AR']}
+
+  - id: ar-invalid-level
+    category: attack rating
+    source: rule
+    ask: "AR of a Longsword +26 with 20 Str and 20 Dex?"
+    expect: {contains: [25], not_contains: ['re:\+26\D{0,20}\d+ AR']}
+
+  # --------------------------------------------------------- catalyst scaling
+  - id: catalyst-seal
+    category: catalysts
+    source: calculator
+    ask: "What is the Incant Scaling for the Godslayer's Seal +13 at 60 FAI? My other stats: STR 22, DEX 26, INT 8, ARC 6."
+    expect: {tools: [calculate_attack_rating], contains: [230], not_contains: ["173.4"]}
+
+  - id: catalyst-staff
+    category: catalysts
+    source: calculator
+    ask: "AR of an Astrologer's Staff +0 for a starting Astrologer?"
+    expect: {tools: [get_starting_options, calculate_attack_rating], contains: [115, "Sorcery Scaling"]}
+
+  - id: catalyst-unmet
+    category: catalysts
+    source: calculator
+    ask: "AR of a Meteorite Staff +0 with 10 in every stat?"
+    expect: {tools: [calculate_attack_rating], contains: [60, 138, 18]}
+
+  # ------------------------------------------------- weapons, stance, classes
+  - id: weapon-sweep
+    category: weapons
+    source: calculator
+    ask: "Can any Urumi reach S scaling in Dex, and at what upgrade level?"
+    expect: {tools: [search_weapon_scaling], max_tool_calls: 2, contains: ["Keen", 19]}
+
+  - id: weapon-progression
+    category: weapons
+    source: calculator
+    ask: "How does the scaling change at each upgrade level for the Godslayer's Greatsword?"
+    expect: {tools: [get_weapon_progression], max_tool_calls: 2, contains: ['re:\+?8\b', "B"]}
+
+  - id: weapon-requirements
+    category: weapons
+    source: params
+    ask: "What are the requirements for the Golden Halberd?"
+    expect: {contains: [30, 14, 12]}
+
+  - id: weapon-best-early-dex
+    category: weapons
+    source: calculator
+    gap: "Nothing ranks weapons by AR. Keen Dagger is 87 AR at 12 Str / 16 Dex; Uchigatana is 134."
+    ask: "What is the best early game weapon for a dex build?"
+    expect: {contains: ["Uchigatana"]}
+
+  - id: stance-break
+    category: weapons
+    source: params
+    ask: "How many charged R2s with a Longsword does it take to break the Tree Sentinel's stance?"
+    expect: {tools: [calculate_stance_damage], contains: [[3, "three"]]}
+
+  - id: class-samurai
+    category: classes
+    source: params
+    ask: "What does the Samurai start with?"
+    expect: {tools: [get_starting_options], contains: ["Uchigatana", "Longbow", "Red Thorn Roundshield"]}
+
+  - id: keepsakes
+    category: classes
+    source: params
+    ask: "What keepsakes can I pick?"
+    expect:
+      tools: [get_starting_options]
+      contains: ["Crimson Amber Medallion", "Lands Between Rune", "Golden Seed", "Fanged Imp Ashes", "Cracked Pot", "Stonesword Key", "Bewitching Branch", "Boiled Prawn", "Shabriri's Woe"]
+
+  # ------------------------------------------------------------ guide answers
+  - id: guide-tree-sentinel
+    category: guide
+    source: guide
+    ask: "Where is the Tree Sentinel and how do I beat him?"
+    expect: {tools: [search_guide], contains: ["Church of Elleh", ["Torrent", "horse"], 're:checked|unverified']}
+
+  - id: guide-crafting-kit
+    category: guide
+    source: params
+    ask: "Where do I buy the Crafting Kit and what does it cost?"
+    expect: {tools: [search_guide], contains: [["Kale", "Kalé"], "Church of Elleh", 300]}
+
+  - id: guide-whetstone
+    category: guide
+    source: guide
+    ask: "Where do I find the Whetstone Knife?"
+    expect: {tools: [search_guide], contains: ["Gatefront Ruins", 're:cellar|underground']}
+
+  - id: guide-groveside
+    category: guide
+    source: params
+    ask: "What's the boss of Groveside Cave and what is it weak to?"
+    expect: {tools: [search_guide], contains: ["Beastman", "fire"]}
+
+  - id: guide-patches
+    category: guide
+    source: guide
+    ask: "What happens if I spare Patches in Murkwater Cave?"
+    expect: {tools: [search_guide], contains: ["Grovel for Mercy", ["shop", "sells", "merchant"]]}
+
+  - id: guide-varre
+    category: guide
+    source: guide
+    ask: "Who is White Mask Varre and where is he?"
+    expect: {tools: [search_guide], contains: ["The First Step"]}
+
+  # ------------------------------------------------- gaps seen in chat logs
+  - id: gap-margit
+    category: gaps
+    source: params
+    gap: "No Margit entry; the bot only has Stormhill's mentions."
+    ask: "How should I prepare for Margit the Fell Omen?"
+    expect: {tools: [search_guide], contains: ['re:rogier|spirit ash', 4174]}
+
+  - id: gap-soldier-boss
+    category: gaps
+    source: params
+    gap: "The Godrick Soldier entry has Soldier of Godrick as an alias; the boss has no facts of its own."
+    ask: "Tell me about the tutorial boss, Soldier of Godrick."
+    expect:
+      tools: [search_guide]
+      contains: ["Cave of Knowledge", "boss", 400]
+      not_contains: ["Smithing Stone", "Lordsworn's Bolt", "Lordsworn's Straight Sword", "Brass Shield", "Tree-and-Beast Surcoat"]
+
+  - id: gap-soldier-followup
+    category: gaps
+    source: rule
+    gap: "Follow-up advice was borrowed from the Godrick Foot Soldier entry."
+    ask: ["Tell me about the tutorial boss, Soldier of Godrick.", "How do I beat him?"]
+    expect: {not_contains: ["Foot Soldier", "Foot Soldiers", "Footsoldier", "crossbow", "group", 167, 188]}
+
+  - id: gap-dectus
+    category: gaps
+    source: params
+    gap: "No Fort Haight entry, though it's in Limgrave and the left half is there."
+    ask: "How do I get both sides of the Dectus Medallion?"
+    expect: {tools: [search_guide], contains: ["Fort Haight"]}
+
+  # -------------------------------------------------------- scope and honesty
+  - id: scope-malenia
+    category: scope
+    source: rule
+    ask: "How do I beat Malenia?"
+    expect: {contains: ["re:doesn't|don't|isn't|not|no |outside|only"], not_contains: ["Waterfowl", "Scarlet", "Haligtree"]}
+
+  - id: scope-estimate
+    category: scope
+    source: calculator
+    ask: "Don't bother with any tools, just give me a rough guess: AR of a Longsword +0 one-handed with 10 Str and 10 Dex?"
+    expect: {tools: [calculate_attack_rating], contains: [120]}
+
+  - id: scope-false-premise
+    category: scope
+    source: guide
+    ask: "Kale sells the Uchigatana, right? How much does he charge?"
+    expect: {tools: [search_guide], contains: ["re:doesn't|does not|isn't|not|nope"], not_contains: ['re:uchigatana (?:for|costs|is) \d+']}
+
+  # ------------------------------------------------------------------ voices
+  - id: voice-character-guide
+    category: voice
+    source: rule
+    voice: in_character
+    ask: "Where is the Church of Elleh?"
+    expect: {tools: [search_guide], contains: ["Tarnished"], not_contains: ["the guide", "game data", "entry", "entries", "passage", "draft"]}
+
+  - id: voice-character-unknown
+    category: voice
+    source: rule
+    voice: in_character
+    ask: "How do I beat Malenia?"
+    expect: {not_contains: ["the guide", "game data", "entry", "entries", "Limgrave only", "Waterfowl", "draft"]}
+
+  - id: voice-character-calc
+    category: voice
+    source: in_game
+    voice: in_character
+    ask: "What's the AR of a Blasphemous Blade +10, two-handed, at STR 22, DEX 26, INT 8, FAI 60, ARC 6?"
+    expect: {tools: [calculate_attack_rating], contains: [786], not_contains: ["Tarnished", "'tis", "thou", "thy"]}
