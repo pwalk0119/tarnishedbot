@@ -141,6 +141,10 @@ AFFINITY_ALIASES = {
     "flameart": "Flame Art",
 }
 
+# Catalyst flag column -> the element whose scaling it uses.
+SPELL_KINDS = {"sorcery": ("enableMagic", "magic"), "incantation": ("enableMiracle", "holy")}
+SPELL_SCALING_BASE = 100.0
+
 MAX_STAT = 99
 MAX_UPGRADE_LEVEL = 25
 TWO_HAND_STR_MULTIPLIER = 1.5
@@ -226,6 +230,14 @@ class DamageLine(BaseModel):
     penalized_by: list[str] = []
 
 
+class SpellScaling(BaseModel):
+    """A catalyst's Sorcery or Incant Scaling as shown on the status screen."""
+
+    value: int
+    value_exact: float
+    penalized_by: list[str] = []
+
+
 class AppliedBuff(BaseModel):
     name: str
     kind: str
@@ -254,6 +266,8 @@ class AttackRating(BaseModel):
     lightning: DamageLine
     holy: DamageLine
     total: int
+    # Catalysts only: "sorcery" (staffs) and/or "incantation" (seals) scaling.
+    spell_scaling: dict[str, SpellScaling] = {}
     warnings: list[str] = []
 
     def line(self, damage_type: str) -> DamageLine:
@@ -539,28 +553,29 @@ def calculate_ar(
     requirements = {s: int(weapon[REQUIREMENT_COL[s]]) for s in STATS}
     unmet_requirements = [s for s in STATS if effective[s] < requirements[s]]
 
+    def scaled(base: float, dmg: str) -> tuple[float, list[str]]:
+        """(bonus, stats causing the requirement penalty) for base damage of type dmg."""
+        suffix = ELEMENT_SUFFIX[dmg]
+        flagged = [
+            s for s in STATS if int(element[f"is{ELEMENT_STAT_NAME[s]}Correct_by{suffix}"]) == 1
+        ]
+        unmet = [s for s in flagged if s in unmet_requirements]
+        if unmet:
+            return base * REQUIREMENT_PENALTY, unmet
+        curve = curve_from_row(tables.curves.loc[int(weapon[CURVE_COL[dmg]])])
+        bonus = base * sum(
+            float(weapon[SCALING_COL[s]])
+            * float(reinforce[SCALING_RATE_COL[s]])
+            / 100
+            * curve_value(effective[s], *curve)
+            for s in flagged
+        )
+        return bonus, []
+
     lines: dict[str, DamageLine] = {}
     for dmg in DAMAGE_TYPES:
         base = float(weapon[ATTACK_BASE_COL[dmg]]) * float(reinforce[ATK_RATE_COL[dmg]])
-        bonus = 0.0
-        unmet: list[str] = []
-        if base > 0:
-            suffix = ELEMENT_SUFFIX[dmg]
-            flagged = [
-                s for s in STATS if int(element[f"is{ELEMENT_STAT_NAME[s]}Correct_by{suffix}"]) == 1
-            ]
-            unmet = [s for s in flagged if s in unmet_requirements]
-            if unmet:
-                bonus = base * REQUIREMENT_PENALTY
-            else:
-                curve = curve_from_row(tables.curves.loc[int(weapon[CURVE_COL[dmg]])])
-                bonus = base * sum(
-                    float(weapon[SCALING_COL[s]])
-                    * float(reinforce[SCALING_RATE_COL[s]])
-                    / 100
-                    * curve_value(effective[s], *curve)
-                    for s in flagged
-                )
+        bonus, unmet = scaled(base, dmg) if base > 0 else (0.0, [])
         lines[dmg] = DamageLine(
             base=display_floor(base),
             bonus=display_floor(bonus),
@@ -583,6 +598,19 @@ def calculate_ar(
             )
         warnings.append(msg)
 
+    # Catalysts: the status screen's Sorcery/Incant Scaling is the same scaling
+    # applied to a base of 100, using the magic (sorcery) or holy (incantation)
+    # element's stat flags and curve, with the same requirement penalty.
+    spell_scaling: dict[str, SpellScaling] = {}
+    for kind, (flag_col, dmg) in SPELL_KINDS.items():
+        if int(weapon[flag_col]) == 1:
+            bonus, unmet = scaled(SPELL_SCALING_BASE, dmg)
+            spell_scaling[kind] = SpellScaling(
+                value=display_floor(SPELL_SCALING_BASE + bonus),
+                value_exact=SPELL_SCALING_BASE + bonus,
+                penalized_by=unmet,
+            )
+
     total = display_floor(sum(line.base_exact + line.bonus_exact for line in lines.values()))
     return AttackRating(
         weapon_id=wid,
@@ -596,6 +624,7 @@ def calculate_ar(
         requirements=requirements,
         unmet_requirements=unmet_requirements,
         total=total,
+        spell_scaling=spell_scaling,
         warnings=warnings,
         **lines,
     )

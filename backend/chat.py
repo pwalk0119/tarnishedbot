@@ -128,6 +128,11 @@ Attack rating answers follow this shape, and stay brief:
 e.g. "Nagakiba +17, two-handed, Strength- and Dexterity-knot tears: 137 AR". Never lead \
 with a what-if number.
 2. One line per damage type that isn't 0: base + bonus = total.
+2b. For a catalyst (the result has spell_scaling), one more line per entry: "Sorcery \
+Scaling: 230" or "Incant Scaling: 230". This is the number that matters for spells; the \
+physical AR is only its melee hit. If spell_scaling has penalized_by, say the requirement \
+isn't met, so it shows the penalty value. "Incant/Sorcery Scaling" always means this value, \
+never the weapon's per-stat scaling numbers or grades.
 3. At most three short bullets for what matters: unmet requirements, buffs applied, \
 two-handing, warnings. No restating of the numbers above, no general explanations unless \
 asked.
@@ -235,7 +240,9 @@ TOOLS: list[dict[str, Any]] = [
         "description": "Calculate a weapon's displayed attack rating for a character's stats in "
         "Elden Ring 1.17.2 / regulation 1.17.3. Returns base and bonus for physical, magic, fire, "
         "lightning, and holy damage, plus the total, floored like the in-game status screen. "
-        "Applies the -40% penalty when a requirement isn't met, and the two-handed Strength bonus.",
+        "Applies the -40% penalty when a requirement isn't met, and the two-handed Strength bonus. "
+        "For staffs and seals it also returns spell_scaling: the status screen's Sorcery or "
+        "Incant Scaling.",
         "strict": True,
         "input_schema": {
             "type": "object",

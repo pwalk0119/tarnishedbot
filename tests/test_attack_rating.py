@@ -231,3 +231,39 @@ def test_matches_in_game_values(row: dict[str, str]) -> None:
             actual[f"{dmg}_{part}"] = getattr(result.line(dmg), part)
             expected[f"{dmg}_{part}"] = int(row[f"{dmg}_{part}"])
     assert actual == expected
+
+
+# ------------------------------------------------------------ spell scaling
+
+
+@needs_data
+def test_seal_has_incant_scaling_only() -> None:
+    r = calculate_ar(
+        "Godslayer's Seal", 13, None, {"str": 22, "dex": 26, "int": 8, "fai": 60, "arc": 6}, True
+    )
+    assert set(r.spell_scaling) == {"incantation"}
+    # Same formula as a damage line, on a base of 100: 100 + 100 * scaling * curve(60 Fai).
+    assert r.spell_scaling["incantation"].value == 230
+
+
+@needs_data
+def test_staff_has_sorcery_scaling() -> None:
+    stats = {"str": 8, "dex": 12, "int": 16, "fai": 7, "arc": 9}  # Astrologer
+    r = calculate_ar("Astrologer's Staff", 0, None, stats)
+    assert set(r.spell_scaling) == {"sorcery"}
+    assert r.spell_scaling["sorcery"].value > 100
+    assert r.spell_scaling["sorcery"].penalized_by == []
+
+
+@needs_data
+def test_unmet_requirement_gives_penalty_scaling() -> None:
+    stats = {"str": 10, "dex": 10, "int": 10, "fai": 10, "arc": 10}
+    r = calculate_ar("Meteorite Staff", 0, None, stats)  # needs 18 Int
+    assert r.spell_scaling["sorcery"].value == 60
+    assert r.spell_scaling["sorcery"].penalized_by == ["int"]
+
+
+@needs_data
+def test_melee_weapon_has_no_spell_scaling() -> None:
+    stats = {"str": 10, "dex": 10, "int": 10, "fai": 10, "arc": 10}
+    assert calculate_ar("Longsword", 0, None, stats).spell_scaling == {}
