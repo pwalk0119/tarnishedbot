@@ -15,7 +15,7 @@
 #   source (say what was wrong in the commit message).
 #
 # Moved to questions.yaml after the first run (results/holdout-dec3): h-ar-missing-required-stat,
-# h-guide-spirit-bell.
+# h-guide-spirit-bell, h-guide-coastal-cave-boss.
 # That run was graded with the question in this file, so regrading it needs the version of
 # this file from before the move.
 
@@ -155,12 +155,6 @@ questions:
     source: guide
     ask: "How do I open the boss door in Murkwater Catacombs?"
     expect: {tools: [search_guide], contains: ["lever"]}
-
-  - id: h-guide-coastal-cave-boss
-    category: guide
-    source: params
-    ask: "Who is the boss of Coastal Cave?"
-    expect: {tools: [search_guide], contains: [["Demi-Human Chief", "Demi-Human Chiefs"], ["two", 2, "pair"]]}
 
   - id: h-guide-kale-torch
     category: guide

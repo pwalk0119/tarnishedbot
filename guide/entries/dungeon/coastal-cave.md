@@ -12,7 +12,7 @@ source: original
 ## Overview
 
 A cave on Limgrave's western coast, packed with Demi-Humans. The boss fight is two
-Demi-Human Chiefs, each with a group of followers. The exit past the boss comes out on
+Demi-Human Chiefs in the same arena at once, each with a group of followers. The exit past the boss comes out on
 the island with the Church of Dragon Communion.
 
 ## Location
@@ -53,9 +53,9 @@ under a large chunk of ruins.
 
 **Demi-Human Chief** x2 — 609 HP each, 1,200 runes for the pair, stance 65. They take
 extra damage from everything, especially slash (+40%). Both can be backstabbed, parried
-and stance-broken. The first Chief has three scimitar Demi-Humans with him, the second
-four club Demi-Humans. Stay near the arena entrance and the second Chief won't join right
-away, so you aren't swarmed. Old Knight Istvan can be summoned to help. Once both Chiefs
+and stance-broken. It's one fight: both Chiefs are in the arena from the start. One Chief
+has three scimitar Demi-Humans with him, the other four club Demi-Humans. Stay near the
+arena entrance and the second Chief won't join right away, so you aren't swarmed. Old Knight Istvan can be summoned to help. Once both Chiefs
 are dead, any Demi-Humans still alive nearby stop being hostile.
 
 ## Items
@@ -80,5 +80,6 @@ Farmable (respawns when you rest at a grace):
 
 - Give the Sewing Needle to Boc at the Coastal Cave grace. This moves his questline on,
   and from then on he can alter garments for you.
-- Fight the Chiefs one at a time by staying near the entrance.
+- Both Chiefs are in the arena together. Staying near the entrance lets you fight them
+  one at a time.
 - Caves are very dark. Carry a torch or lantern.

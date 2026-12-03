@@ -272,6 +272,17 @@ questions:
       contains: ["Renna", "Spirit Calling Bell"]
       not_contains: ['re:(?:doesn.t|does not|don.t) (?:say|cover|mention|explain|list)']
 
+  # Moved from holdout.yaml on 2026-12-03 after its failure was fixed: one reply said the two
+  # Chiefs come "one after the other". They share the arena; the entry now says so plainly.
+  - id: h-guide-coastal-cave-boss
+    category: guide
+    source: params
+    ask: "Who is the boss of Coastal Cave?"
+    expect:
+      tools: [search_guide]
+      contains: [["Demi-Human Chief", "Demi-Human Chiefs"], ["two", 2, "pair"]]
+      not_contains: ['re:one after (?:the )?other|in a row|back to back|in sequence']
+
   - id: guide-iron-whetblade
     category: guide
     source: params
