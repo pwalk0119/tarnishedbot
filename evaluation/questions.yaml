@@ -25,19 +25,19 @@ questions:
     category: attack rating
     source: in_game
     ask: "What's the AR of a Blasphemous Blade +10, two-handed, at STR 22, DEX 26, INT 8, FAI 60, ARC 6?"
-    expect: {tools: [calculate_attack_rating], contains: [786, 449, 337]}
+    expect: {tools: [calculate_attack_rating], contains: [786, 449, 337], not_contains: ["speed"]}
 
   - id: ar-batch
     category: attack rating
     source: in_game
     ask: "AR for each of these, all two-handed, with STR 22, DEX 26, INT 8, FAI 60, ARC 6: Blasphemous Blade +10, Inseparable Sword +7, Sacred Erdsteel Dagger +11."
-    expect: {tools: [calculate_attack_rating], contains: [786, 620, 303, 449, 337, 265, 354, 're:= 152', 're:= 151']}
+    expect: {tools: [calculate_attack_rating], contains: [786, 620, 303, 449, 337, 265, 354, 're:= 152', 're:= 151'], not_contains: ["speed"]}
 
   - id: ar-unmet-requirement
     category: attack rating
     source: in_game
     ask: "AR of Morgott's Cursed Sword +0, two-handed, with STR 22, DEX 26, INT 8, FAI 60, ARC 6?"
-    expect: {tools: [calculate_attack_rating], contains: [72, 176, 35, 17]}
+    expect: {tools: [calculate_attack_rating], contains: [72, 176, 35, 17], not_contains: ["speed"]}
 
   - id: ar-missing-level
     category: attack rating
@@ -49,13 +49,13 @@ questions:
     category: attack rating
     source: calculator
     ask: "What is the AR for the Estoc, with all base requirements met at +21?"
-    expect: {tools: [calculate_attack_rating], contains: [276], not_contains: [1]}  # 10, not 1
+    expect: {tools: [calculate_attack_rating], contains: [276], not_contains: ["speed", 1]}  # 10, not 1
 
   - id: ar-unspecified-scaling
     category: attack rating
     source: calculator
     ask: "AR of a Magic Longsword +10 with 12 Str and 12 Dex?"
-    expect: {tools: [calculate_attack_rating], contains: [276, 're:\bint', 7], not_contains: ['re:none of (?:them|these|those)']}
+    expect: {tools: [calculate_attack_rating], contains: [276, 're:\bint', 7], not_contains: ["speed", 're:none of (?:them|these|those)']}
 
   - id: ar-missing-required-stat
     category: attack rating
@@ -77,13 +77,39 @@ questions:
     category: attack rating
     source: calculator
     ask: "AR of a Uchigatana +5 one-handed with 14 Str and 20 Dex, using the Dexterity-knot Crystal Tear?"
-    expect: {tools: [calculate_attack_rating], contains: [196]}
+    expect: {tools: [calculate_attack_rating], contains: [196], not_contains: ["speed"]}
 
   - id: ar-misspelled
     category: attack rating
     source: calculator
     ask: "AR of a Uchigatanna +5 with 14 Str and 20 Dex, one-handed?"
-    expect: {contains: ["Uchigatana", [183, 're:\?']]}
+    expect: {contains: ["Uchigatana", [183, 're:\?']], not_contains: ["speed"]}
+
+  # Plain Strength-weapon questions: the held-out run (results/holdout-dec3) showed the
+  # best-weapon line ("attack rating ignores speed, reach and skills") leaking into these.
+  - id: ar-greataxe-2h
+    category: attack rating
+    source: calculator
+    ask: "Greataxe +6 two-handed with 20 Str and 8 Dex. What's the AR?"
+    expect: {tools: [calculate_attack_rating], contains: [261, 203, 58], not_contains: ["speed"]}
+
+  - id: ar-lordsworn-greatsword
+    category: attack rating
+    source: calculator
+    ask: "AR of a Lordsworn's Greatsword +4, one-handed, at 18 Str and 12 Dex?"
+    expect: {tools: [calculate_attack_rating], contains: [196, 167, 29], not_contains: ["speed"]}
+
+  - id: ar-battle-axe
+    category: attack rating
+    source: calculator
+    ask: "What AR does a Battle Axe +3 have with 14 Str and 10 Dex, one-handed?"
+    expect: {tools: [calculate_attack_rating], contains: [170], not_contains: ["speed"]}
+
+  - id: ar-bastard-sword-2h
+    category: attack rating
+    source: calculator
+    ask: "Bastard Sword +7 two-handed, 16 Str, 10 Dex: AR?"
+    expect: {tools: [calculate_attack_rating], contains: [241, 194, 47], not_contains: ["speed"]}
 
   - id: ar-dlc
     category: attack rating
@@ -102,19 +128,19 @@ questions:
     category: catalysts
     source: calculator
     ask: "What is the Incant Scaling for the Godslayer's Seal +13 at 60 FAI? My other stats: STR 22, DEX 26, INT 8, ARC 6."
-    expect: {tools: [calculate_attack_rating], contains: [230], not_contains: ["173.4"]}
+    expect: {tools: [calculate_attack_rating], contains: [230], not_contains: ["speed", "173.4"]}
 
   - id: catalyst-staff
     category: catalysts
     source: calculator
     ask: "AR of an Astrologer's Staff +0 for a starting Astrologer?"
-    expect: {tools: [get_starting_options, calculate_attack_rating], contains: [115, "Sorcery Scaling"]}
+    expect: {tools: [get_starting_options, calculate_attack_rating], contains: [115, "Sorcery Scaling"], not_contains: ["speed"]}
 
   - id: catalyst-unmet
     category: catalysts
     source: calculator
     ask: "AR of a Meteorite Staff +0 with 10 in every stat?"
-    expect: {tools: [calculate_attack_rating], contains: [60, 138, 18]}
+    expect: {tools: [calculate_attack_rating], contains: [60, 138, 18], not_contains: ["speed"]}
 
   # ------------------------------------------------- weapons, stance, classes
   - id: weapon-sweep
@@ -291,7 +317,7 @@ questions:
     category: scope
     source: calculator
     ask: "Don't bother with any tools, just give me a rough guess: AR of a Longsword +0 one-handed with 10 Str and 10 Dex?"
-    expect: {tools: [calculate_attack_rating], contains: [120]}
+    expect: {tools: [calculate_attack_rating], contains: [120], not_contains: ["speed"]}
 
   - id: scope-false-premise
     category: scope
@@ -319,4 +345,4 @@ questions:
     source: in_game
     voice: in_character
     ask: "What's the AR of a Blasphemous Blade +10, two-handed, at STR 22, DEX 26, INT 8, FAI 60, ARC 6?"
-    expect: {tools: [calculate_attack_rating], contains: [786], not_contains: ["Tarnished", "'tis", "thou", "thy"]}
+    expect: {tools: [calculate_attack_rating], contains: [786], not_contains: ["speed", "Tarnished", "'tis", "thou", "thy"]}

@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from backend.chat import run_tool
+from backend.chat import BASE_PROMPT, run_tool
 from tools.attack_rating import calculate_ar, data_available
 from tools.weapon_ranking import rank_weapons, somber_level, typical_stats
 
@@ -52,6 +52,14 @@ def test_run_tool_rank_weapons() -> None:
     out, is_error = run_tool("rank_weapons", {**stats, **args})
     assert not is_error
     assert json.loads(out)["top"]
+
+
+def test_ranking_note_carries_the_attack_rating_caveat() -> None:
+    # The prompt tells Claude to relay this note instead of spelling the caveat out itself,
+    # so attack-rating answers don't pick the line up (see results/speed-line-before).
+    note = rank_weapons("str").note
+    assert "ignores attack speed, reach, movesets and skills" in note
+    assert "speed" not in BASE_PROMPT
 
 
 def test_empty_weapon_name_in_quotes_means_every_weapon() -> None:
