@@ -14,6 +14,7 @@ from __future__ import annotations
 import math
 import os
 import re
+from collections import Counter
 from collections.abc import Callable, Sequence
 from functools import lru_cache
 from pathlib import Path
@@ -27,6 +28,7 @@ DEFAULT_CHROMA_PATH = Path("data/chroma")
 MAX_RESULTS = 8
 WORD_WEIGHT = 0.3
 NAME_BONUS = 0.15
+CHUNKS_PER_UNNAMED_ENTRY = 3
 # Same types as the entry templates in guide/templates.
 ENTRY_TYPES = ("region", "dungeon", "landmark", "npc", "field_boss", "boss", "enemy")
 
@@ -172,13 +174,25 @@ def search_guide(
         texts, res["metadatas"][0], res["distances"][0], words, strict=True
     ):
         score = 1 - float(distance) + WORD_WEIGHT * word
-        if names_entry(query, [str(meta["title"]), *str(meta.get("aliases", "")).split("|")]):
+        named = names_entry(query, [str(meta["title"]), *str(meta.get("aliases", "")).split("|")])
+        if named:
             score += NAME_BONUS
-        ranked.append((score, text, meta))
+        ranked.append((score, named, text, meta))
     ranked.sort(key=lambda r: -r[0])
 
+    # An entry the question names may fill the results; any other gets a few chunks, so one
+    # entry that merely matches well can't crowd out the rest.
+    kept, per_entry = [], Counter()
+    for item in ranked:
+        title = str(item[3]["title"])
+        if item[1] or per_entry[title] < CHUNKS_PER_UNNAMED_ENTRY:
+            kept.append(item)
+            per_entry[title] += 1
+        if len(kept) == limit:
+            break
+
     hits = []
-    for score, text, meta in ranked[:limit]:
+    for score, _, text, meta in kept:
         source = str(meta.get("source", "original"))
         hits.append(
             GuideHit(

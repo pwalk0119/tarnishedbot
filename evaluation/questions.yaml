@@ -189,6 +189,55 @@ questions:
     ask: "Who is White Mask Varre and where is he?"
     expect: {tools: [search_guide], contains: ["The First Step"]}
 
+  # Written before the bot saw the Dec 2 entries, so the bot wasn't tuned to them.
+  - id: guide-godrick-rewards
+    category: guide
+    source: params
+    ask: "What do I get for beating Godrick?"
+    expect: {tools: [search_guide], contains: ["Godrick's Great Rune", "Remembrance of the Grafted", 20000]}
+
+  - id: guide-godrick-resists
+    category: guide
+    source: params
+    ask: "Is holy damage good against Godrick the Grafted?"
+    expect: {tools: [search_guide], contains: ["re:\\bno\\b|not|resist", 40]}
+
+  - id: guide-agheel-damage
+    category: guide
+    source: params
+    ask: "What damage type should I use on Flying Dragon Agheel?"
+    expect: {tools: [search_guide], contains: [["pierce", "thrust", "thrusting"]], not_contains: ["weak to fire"]}
+
+  - id: guide-torrent
+    category: guide
+    source: params
+    ask: "How do I get Torrent?"
+    expect: {tools: [search_guide], contains: ["Melina", "Spectral Steed Whistle"]}
+
+  - id: guide-iron-whetblade
+    category: guide
+    source: params
+    ask: "Where do I find the Iron Whetblade?"
+    expect: {tools: [search_guide], contains: ["Stormveil"]}
+
+  - id: guide-roderika
+    category: guide
+    source: guide
+    ask: "Where is Roderika?"
+    expect: {tools: [search_guide], contains: ["Stormhill Shack"]}
+
+  - id: guide-limgrave-field-bosses
+    category: guide
+    source: params
+    ask: "Which field bosses are in Limgrave?"
+    expect: {tools: [search_guide], contains: ["Tree Sentinel", "Agheel", "Tibia Mariner", "Night's Cavalry"]}
+
+  - id: guide-cave-of-knowledge-items
+    category: guide
+    source: params
+    ask: "What items do I get in the Cave of Knowledge?"
+    expect: {tools: [search_guide], contains: ["Stonesword Key"], not_contains: ["Lordsworn's Straight Sword"]}
+
   # ------------------------------------------------- gaps seen in chat logs
   - id: gap-margit
     category: gaps

@@ -10,17 +10,17 @@ Sites of grace and items are covered inside the entries they belong to, and adde
 
 | Entry | Status |
 |---|---|
-| Limgrave (overview) | todo |
+| Limgrave | draft |
 | Stormhill | draft |
-| Stormveil Castle | todo |
-| Stranded Graveyard | todo |
+| Stormveil Castle | draft |
+| Stranded Graveyard | draft |
 | Weeping Peninsula | todo |
 
 ## Dungeons
 
 | Entry | Status |
 |---|---|
-| Cave of Knowledge | todo |
+| Cave of Knowledge | draft |
 | Fringefolk Hero's Grave | todo |
 | Groveside Cave | draft |
 | Stormfoot Catacombs | draft |
@@ -87,7 +87,7 @@ Stranded Graveyard is listed once, under Subregions.
 |---|---|
 | White Mask Varre | draft |
 | Kale | draft |
-| Melina | todo |
+| Melina | draft |
 | Boc the Seamster | todo |
 | Ranni the Witch | todo |
 | Sorceress Sellen | todo |
@@ -98,7 +98,7 @@ Stranded Graveyard is listed once, under Subregions.
 | Kenneth Haight | todo |
 | Bloody Finger Hunter Yura | todo |
 | Alexander | todo |
-| Roderika | todo |
+| Roderika | draft |
 | D, Hunter of the Dead | todo |
 | Blaidd the Half-Wolf | todo |
 | Witch-Hunter Jerren | todo |
@@ -114,7 +114,7 @@ Stranded Graveyard is listed once, under Subregions.
 | Tree Sentinel | draft |
 | Erdtree Avatar | todo |
 | Night's Cavalry | todo |
-| Flying Dragon Agheel | todo |
+| Flying Dragon Agheel | draft |
 | Tibia Mariner | todo |
 | Deathbird | todo |
 
@@ -124,7 +124,7 @@ Stranded Graveyard is listed once, under Subregions.
 |---|---|
 | Soldier of Godrick | draft |
 | Margit, the Fell Omen | draft |
-| Godrick the Grafted | todo |
+| Godrick the Grafted | draft |
 
 ## Enemies
 

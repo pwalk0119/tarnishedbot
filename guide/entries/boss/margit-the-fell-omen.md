@@ -52,6 +52,8 @@ In the fight:
 
 - **Talisman Pouch** — for defeating him; adds a talisman slot
 
+Plus 12,000 runes.
+
 ## Tips
 
 - Beating him unlocks the Margit, the Fell Omen grace.

@@ -286,6 +286,7 @@ def answer_lines(ar: AttackRating) -> list[str]:
         if d.base + d.bonus != d.total:
             line += " (rounded down separately)"
         lines.append(line)
+    lines.append(f"Total: {ar.total} AR")
     labels = {"sorcery": "Sorcery Scaling", "incantation": "Incant Scaling"}
     for kind, spell in ar.spell_scaling.items():
         note = " (penalty: requirement not met)" if spell.penalized_by else ""

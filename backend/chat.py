@@ -129,7 +129,10 @@ Each passage is only about the entry in its title. Never give one entry's stats,
 location or tactics as another's, even when the names are close: Soldier of Godrick (a \
 boss), Godrick Soldier and Godrick Foot Soldier are three different enemies. If the entry \
 the user asked about lacks something, say so and stop; don't fill in from a similar one. \
-For a follow-up ("how do I beat him"), search with the full name from the conversation.
+For a follow-up ("how do I beat him"), search with the full name from the conversation. \
+Never say how many of something the guide has ("two field bosses") unless a passage lists \
+them; for "which X are there" questions, prefer a passage that is a list, such as a \
+region's Bosses section, and search again for one if needed.
 
 When listing item drops or stacks, put the quantity right after the item name, then the \
 chance: "Bolt (x5) — 10% drop chance", never "Bolt — 10% drop chance (x5)".

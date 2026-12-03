@@ -277,6 +277,7 @@ def test_answer_lines_flag_rounding_and_keep_exact_totals():
     assert answer_lines(ar) == [
         "Physical: 83 + 68 = 152 (rounded down separately)",
         "Holy: 83 + 68 = 151",
+        "Total: 303 AR",
     ]
 
 
@@ -284,8 +285,8 @@ def test_answer_lines_flag_rounding_and_keep_exact_totals():
 def test_answer_lines_say_which_assumed_stats_matter():
     stats = {"str": 12, "dex": 12, "int": None, "fai": None, "arc": None}
     lines = answer_lines(calculate_ar("Longsword", 10, "Magic", stats))
-    assert lines[2].startswith("Assumed 7 Int, the lowest starting value.")
-    assert lines[3] == "Assumed 10 Fai, Arc: no effect on this weapon's AR."
+    assert lines[3].startswith("Assumed 7 Int, the lowest starting value.")
+    assert lines[4] == "Assumed 10 Fai, Arc: no effect on this weapon's AR."
 
 
 @needs_data
@@ -293,5 +294,6 @@ def test_answer_lines_for_a_penalized_catalyst():
     stats = dict.fromkeys(["str", "dex", "int", "fai", "arc"], 10)
     assert answer_lines(calculate_ar("Meteorite Staff", 0, None, stats)) == [
         "Physical: 39 - 16 = 23",
+        "Total: 23 AR",
         "Sorcery Scaling: 60 (penalty: requirement not met)",
     ]

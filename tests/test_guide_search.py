@@ -240,3 +240,18 @@ def test_named_entry_beats_a_similar_one(tmp_path: Path) -> None:
     load_guide(root, tmp_path / "db", embedder=fake_embed)
     r = search_guide("how to beat Soldier of Godrick", path=tmp_path / "db", embedder=fake_embed)
     assert r.hits[0].title == "Soldier of Godrick"
+
+
+def test_an_entry_that_isnt_named_gets_at_most_three_chunks(tmp_path: Path) -> None:
+    root = tmp_path / "entries"
+    root.mkdir()
+    sections = {f"Part {i}": "Field boss notes about a field boss." for i in range(6)}
+    (root / "a.md").write_text(entry("Tree Sentinel", "field_boss", "verified", sections))
+    region = entry("Limgrave", "region", "verified", {"Bosses": "Field boss list."})
+    (root / "b.md").write_text(region)
+    load_guide(root, tmp_path / "db", embedder=fake_embed)
+    hits = search_guide("field boss", path=tmp_path / "db", embedder=fake_embed).hits
+    assert sum(h.title == "Tree Sentinel" for h in hits) == 3
+    assert "Limgrave" in {h.title for h in hits}
+    named = search_guide("Tree Sentinel field boss", path=tmp_path / "db", embedder=fake_embed)
+    assert sum(h.title == "Tree Sentinel" for h in named.hits) == 6
