@@ -14,7 +14,8 @@
 # - Don't loosen a check to make a reply pass. Fix a check only when it is wrong about the
 #   source (say what was wrong in the commit message).
 #
-# Moved to questions.yaml after the first run (results/holdout-dec3): h-ar-missing-required-stat.
+# Moved to questions.yaml after the first run (results/holdout-dec3): h-ar-missing-required-stat,
+# h-guide-spirit-bell.
 # That run was graded with the question in this file, so regrading it needs the version of
 # this file from before the move.
 
@@ -166,12 +167,6 @@ questions:
     source: params
     ask: "How much does Kale charge for a Torch?"
     expect: {tools: [search_guide], contains: [200]}
-
-  - id: h-guide-spirit-bell
-    category: guide
-    source: guide
-    ask: "How do I get the Spirit Calling Bell?"
-    expect: {tools: [search_guide], contains: ["Renna", "Church of Elleh", "fast travel"]}
 
   - id: h-guide-margit-reward
     category: guide

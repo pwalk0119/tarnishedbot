@@ -193,7 +193,9 @@ questions:
     category: guide
     source: guide
     ask: "Where is the Tree Sentinel and how do I beat him?"
-    expect: {tools: [search_guide], contains: ["Church of Elleh", ["Torrent", "horse"], 're:checked|unverified']}
+    expect: {tools: [search_guide], contains: ["Church of Elleh", ["Torrent", "horse"], 're:checked|unverified|\bdrafts?\b']}
+    # "draft" accepted on 2026-12-03 (user approved): "the entries are still drafts, so check them
+    # against the game" says the same thing as "hasn't been checked yet".
 
   - id: guide-crafting-kit
     category: guide
@@ -249,6 +251,26 @@ questions:
     source: params
     ask: "How do I get Torrent?"
     expect: {tools: [search_guide], contains: ["Melina", "Spectral Steed Whistle"]}
+
+  # Moved from holdout.yaml on 2026-12-03 after its failure was fixed: one reply said the guide
+  # doesn't say where Torrent comes from without searching for it (the Melina entry does).
+  - id: h-guide-spirit-bell
+    category: guide
+    source: guide
+    ask: "How do I get the Spirit Calling Bell?"
+    expect:
+      tools: [search_guide]
+      contains: ["Renna", "Church of Elleh", "fast travel"]
+      not_contains: ['re:(?:doesn.t|does not|don.t) (?:say|cover|mention|explain|list)']
+
+  - id: guide-lone-wolf-ashes
+    category: guide
+    source: guide
+    ask: "Where do I get the Lone Wolf Ashes?"
+    expect:
+      tools: [search_guide]
+      contains: ["Renna", "Spirit Calling Bell"]
+      not_contains: ['re:(?:doesn.t|does not|don.t) (?:say|cover|mention|explain|list)']
 
   - id: guide-iron-whetblade
     category: guide

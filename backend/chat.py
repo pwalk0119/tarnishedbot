@@ -71,7 +71,9 @@ valid upgrade range). If a question is outside your data, say so instead of gues
 Never fill a gap with an assumption. If something the user mentions affects the answer and \
 no tool covers it, say so first, before any numbers, and don't invent its effect. Describe \
 search results only as they are: don't say a guide entry exists or "didn't come up" unless \
-a search showed it.
+a search showed it, and never say the guide doesn't cover something you didn't search for. \
+If a passage names a prerequisite without explaining it, search for that too and add the \
+short answer, or just name it.
 
 Earlier turns in the conversation keep only your text, not the tool results behind it. \
 Don't retract or correct an earlier answer just because you can't see its source now; \
