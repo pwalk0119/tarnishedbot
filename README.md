@@ -4,6 +4,51 @@ TarnishedBot is an AI assistant for Elden Ring, scoped to the Limgrave region. I
 
 **Architecture:** Streamlit frontend → FastAPI backend → Claude API (Anthropic SDK, tool calling), backed by SQLite + SQLAlchemy (weapon/upgrade/scaling tables) and ChromaDB (searchable guide text).
 
+## The problem
+
+Elden Ring never shows how its damage numbers are built. Answering a question like "is my Uchigatana +3 better than a Keen Longsword +3 at 18 Dex?" means finding wiki pages and filling in a calculator by hand. General chatbots answer instantly, but they make up numbers and mix up game versions. TarnishedBot answers in plain English, and every number in a reply is computed from the game's own data for one pinned version.
+
+## Main features
+
+- **Attack rating:** for any base-game weapon, upgrade level, affinity and stat spread, one- or two-handed. Each answer shows the base + bonus breakdown for every damage type.
+- **Rule handling:** the game's -40% penalty for unmet stat requirements, with a what-if AR once the requirement is met. Also stat buffs (talismans, physick tears, Godrick's Great Rune) and Sorcery/Incant Scaling for staves and seals.
+- **Weapon tools:**
+  - base damage, scaling, requirements and weight;
+  - damage and scaling at every upgrade level;
+  - search across all weapons ("which reach S in Dex, and at what level?");
+  - ranking by AR for a build.
+- **Stance damage:** per attack, and how many hits break an enemy's stance.
+- **Starting classes and keepsakes:** taken from game data.
+- **Limgrave guide:** answers about places, bosses, enemies, NPCs and items, drawn from 23 written guide entries through hybrid search. Draft entries are flagged in the reply.
+- **Honest gaps:** questions outside the guide or data get a one-line "not covered" reply instead of a guess. Shadow of the Erdtree (DLC) weapons are refused.
+- **Two voices:** Default (terse) and In-character. You can switch mid-conversation without losing the chat.
+- **Transparency:** every reply shows which tools ran and with what inputs.
+
+## Technologies
+
+Python 3.12, uv, FastAPI + Uvicorn, Streamlit, httpx, Pydantic, Anthropic Python SDK (Claude `claude-haiku-5-5`), SQLite + SQLAlchemy + pandas, ChromaDB, sentence-transformers (`all-MiniLM-L6-v2`), PyYAML, pytest, Ruff, GitHub Actions. Game data was extracted offline with Smithbox and WitchyBND (not needed to run the app).
+
+## Prerequisites
+
+- Windows, macOS or Linux, with an internet connection.
+- [uv](https://docs.astral.sh/uv/). It installs Python 3.12 and every dependency.
+- An [Anthropic API key](https://console.anthropic.com/) with credit. Each question is a paid API call.
+- A few GB of free disk space for dependencies (PyTorch is the largest). The guide index also downloads a 90 MB embedding model the first time it's built.
+- You don't need the game: the extracted game data is already in `data/processed/`.
+
+## User interface
+
+The app is a single chat page in the browser (http://localhost:8501):
+
+- **Chat area:** type a question in the box at the bottom ("Ask about Limgrave..."). Replies appear as chat bubbles.
+- **Tools used:** under each reply, a "Tools used (n)" expander lists every tool call with its JSON inputs, marked ok or error.
+- **Voice:** a sidebar switch toggles between *Default mode* and *In-character*. The chat history is kept when you switch.
+- **Errors:** if the backend or the Claude API is unreachable, the reply says so, and the question can be asked again.
+
+There are no accounts or logins, so no test account is needed.
+
+<!-- Screenshots: add docs/screenshots/*.png here before submission. -->
+
 ## Pinned game version
 
 | | Version |
@@ -20,7 +65,9 @@ All game data and test values must come from this version.
 backend/          FastAPI app (main.py, config.py)
 frontend/         Streamlit chat UI (app.py)
 tools/            Tools the bot can call (attack-rating calculator, etc.)
-pipeline/         CSV -> SQLite loader
+pipeline/         Data loaders (CSV -> SQLite, guide -> ChromaDB), converters, guide checker
+guide/            Limgrave guide entries (Markdown), templates and coverage list
+evaluation/       Evaluation questions, grader, runner and saved results
 data/raw/         Local only, gitignored: Smithbox project and game extracts
 data/processed/   Committed: exported CSV tables (numbers only)
 tests/            pytest suite; tests/fixtures/ for in-game check values
