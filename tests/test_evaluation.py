@@ -4,8 +4,17 @@ import pytest
 from pydantic import ValidationError
 
 from backend.chat import ToolCall
-from evaluation.grader import Expect, Question, grade, load_questions, term_found
+from evaluation.grader import (
+    QUESTIONS_PATH,
+    Expect,
+    Question,
+    grade,
+    load_questions,
+    term_found,
+)
 from evaluation.run import Attempt, Report, outcome, regrade, to_markdown
+
+HOLDOUT_PATH = QUESTIONS_PATH.with_name("holdout.yaml")
 
 
 def call(name: str) -> ToolCall:
@@ -24,12 +33,20 @@ def attempt(problems: list[str] | None = None, error: str | None = None) -> Atte
     )
 
 
-def test_question_file_loads():
-    questions = load_questions()
+@pytest.mark.parametrize("path", [QUESTIONS_PATH, HOLDOUT_PATH])
+def test_question_file_loads(path):
+    questions = load_questions(path)
     assert len(questions) >= 30
     for q in questions:
         e = q.expect
         assert e.tools or e.contains or e.not_contains or e.no_tools, q.id
+
+
+def test_holdout_questions_are_new():
+    tuned = load_questions(QUESTIONS_PATH)
+    holdout = load_questions(HOLDOUT_PATH)
+    assert not {q.id for q in tuned} & {q.id for q in holdout}
+    assert not {str(q.ask) for q in tuned} & {str(q.ask) for q in holdout}
 
 
 @pytest.mark.parametrize(

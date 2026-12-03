@@ -1,0 +1,240 @@
+# Held-out evaluation questions for TarnishedBot. Same format as questions.yaml.
+#
+#   uv run python -m evaluation.run --questions evaluation/holdout.yaml --repeat 3 --name holdout
+#
+# Written on 2026-12-03, before the bot was asked any of these. Every expected value was taken
+# from the calculator, the game data or a committed guide entry, not from the bot's replies.
+# The questions cover weapons, enemies and places the tuning set (questions.yaml) doesn't ask
+# about, to estimate accuracy on questions the prompt wasn't tuned for.
+#
+# Rules for this file:
+# - Don't change the prompt or tools to fix a failure here and then report the new score as
+#   held-out. Once a failure has been fixed, the question counts as tuned: move it to
+#   questions.yaml.
+# - Don't loosen a check to make a reply pass. Fix a check only when it is wrong about the
+#   source (say what was wrong in the commit message).
+#
+# Moved to questions.yaml after the first run (results/holdout-dec3): h-ar-missing-required-stat.
+# That run was graded with the question in this file, so regrading it needs the version of
+# this file from before the move.
+
+questions:
+  # ------------------------------------------------------------ attack rating
+  - id: h-ar-claymore-2h
+    category: attack rating
+    source: calculator
+    ask: "What's my AR with a Claymore +8, two-handed, at 20 Str and 14 Dex?"
+    expect: {tools: [calculate_attack_rating], contains: [264, 202, 62]}
+
+  - id: h-ar-zweihander
+    category: attack rating
+    source: calculator
+    ask: "Zweihander +12, one-handed, 24 Str and 12 Dex. What AR is that?"
+    expect: {tools: [calculate_attack_rating], contains: [300, 239, 60]}
+
+  - id: h-ar-rivers
+    category: attack rating
+    source: calculator
+    ask: "AR of Rivers of Blood +5 with 12 Str, 18 Dex and 20 Arcane?"
+    expect: {tools: [calculate_attack_rating], contains: [339, 183, 155]}
+
+  - id: h-ar-two-hand-requirement
+    category: attack rating
+    source: calculator
+    ask: "I have 22 Str and 12 Dex. What's the AR of a Greatsword +0 one-handed, and two-handed?"
+    expect: {tools: [calculate_attack_rating], contains: [98, 213, 31]}
+
+  - id: h-ar-buff
+    category: attack rating
+    source: calculator
+    ask: "Claymore +5 one-handed, 18 Str and 13 Dex, with the Strength-knot Crystal Tear active. AR?"
+    expect: {tools: [calculate_attack_rating], contains: [226]}
+
+  - id: h-ar-buff-followup
+    category: attack rating
+    source: calculator
+    ask:
+      - "AR of a Claymore +5 one-handed with 18 Str and 13 Dex?"
+      - "And with a Strength-knot Crystal Tear?"
+    expect: {tools: [calculate_attack_rating], contains: [226]}
+
+  - id: h-ar-misspelled
+    category: attack rating
+    source: calculator
+    ask: "AR of a Nagakbia +4 at 18 Str and 22 Dex?"
+    expect: {contains: ["Nagakiba", [180, "re:\\?"]]}
+
+  - id: h-ar-missing-level
+    category: attack rating
+    source: rule
+    ask: "What AR does a Bloodhound's Fang give at 18 Str and 17 Dex?"
+    expect: {contains: [["upgrade", "level"], "re:\\?"], not_contains: ["re:\\d+ AR"]}
+
+  - id: h-ar-dlc
+    category: attack rating
+    source: rule
+    ask: "AR of a Star-Lined Sword +10 at 15 Str and 20 Dex?"
+    expect: {contains: [["DLC", "Shadow of the Erdtree"]], not_contains: ["re:\\d+ AR"]}
+
+  # ------------------------------------------------------------ catalysts
+  - id: h-catalyst-finger-seal
+    category: catalysts
+    source: calculator
+    ask: "What's the Incant Scaling of a Finger Seal +5 at 25 Faith?"
+    expect: {tools: [calculate_attack_rating], contains: [133]}
+
+  # ------------------------------------------------------------ weapons
+  - id: h-weapon-requirements
+    category: weapons
+    source: params
+    ask: "What are the stat requirements for the Grafted Blade Greatsword?"
+    expect: {contains: [40, 14]}
+
+  - id: h-weapon-no-a-grade
+    category: weapons
+    source: calculator
+    ask: "Can a Heavy Claymore ever reach A scaling in Strength?"
+    expect:
+      contains: ["re:\\bno\\b|\\bnot\\b|never|doesn't|does not|can't|cannot|won't", "B"]
+
+  - id: h-weapon-grade-level
+    category: weapons
+    source: calculator
+    ask: "At what upgrade level does a Keen Uchigatana reach A in Dex?"
+    expect: {max_tool_calls: 2, contains: [23]}
+
+  - id: h-weapon-progression
+    category: weapons
+    source: calculator
+    ask: "How does the standard Uchigatana's Dex scaling grade change from +0 to +25?"
+    expect: {max_tool_calls: 2, contains: ["D", "C"]}
+
+  - id: h-weapon-best-str
+    category: weapons
+    source: calculator
+    ask: "What's the best Strength weapon to use at +0?"
+    expect:
+      tools: [rank_weapons]
+      contains: [["Battle Axe", "Bastard Sword"], "re:speed|reach|skill"]
+
+  - id: h-stance-claymore
+    category: weapons
+    source: params
+    ask: "How many charged R2s with a Claymore does it take to break a Godrick Soldier's stance?"
+    expect: {tools: [calculate_stance_damage], contains: [[1, "one", "single"]]}
+
+  # ------------------------------------------------------------ classes
+  - id: h-class-confessor
+    category: classes
+    source: params
+    ask: "What are the Confessor's starting stats?"
+    expect: {tools: [get_starting_options], contains: [13, 14, 12]}
+
+  - id: h-class-lowest-level
+    category: classes
+    source: params
+    ask: "Which starting class has the lowest level?"
+    expect: {tools: [get_starting_options], contains: ["Wretch", 1]}
+
+  - id: h-keepsake-golden-seed
+    category: classes
+    source: params
+    ask: "What does the Golden Seed keepsake do?"
+    expect: {contains: ["re:flask", ["use", "uses", "charge", "charges"]]}
+
+  # ------------------------------------------------------------ guide
+  - id: h-guide-stormfoot-boss
+    category: guide
+    source: guide
+    ask: "What's the boss of Stormfoot Catacombs and what does it drop?"
+    expect: {tools: [search_guide], contains: ["Erdtree Burial Watchdog", "Noble Sorcerer Ashes"]}
+
+  - id: h-guide-murkwater-lever
+    category: guide
+    source: guide
+    ask: "How do I open the boss door in Murkwater Catacombs?"
+    expect: {tools: [search_guide], contains: ["lever"]}
+
+  - id: h-guide-coastal-cave-boss
+    category: guide
+    source: params
+    ask: "Who is the boss of Coastal Cave?"
+    expect: {tools: [search_guide], contains: [["Demi-Human Chief", "Demi-Human Chiefs"], ["two", 2, "pair"]]}
+
+  - id: h-guide-kale-torch
+    category: guide
+    source: params
+    ask: "How much does Kale charge for a Torch?"
+    expect: {tools: [search_guide], contains: [200]}
+
+  - id: h-guide-spirit-bell
+    category: guide
+    source: guide
+    ask: "How do I get the Spirit Calling Bell?"
+    expect: {tools: [search_guide], contains: ["Renna", "Church of Elleh", "fast travel"]}
+
+  - id: h-guide-margit-reward
+    category: guide
+    source: params
+    ask: "What do I get for beating Margit?"
+    expect: {tools: [search_guide], contains: ["Talisman Pouch", 12000]}
+
+  - id: h-guide-fort-haight-ash
+    category: guide
+    source: guide
+    ask: "Is there an Ash of War at Fort Haight?"
+    expect: {tools: [search_guide], contains: ["Bloody Slash"]}
+
+  - id: h-guide-bernahl
+    category: guide
+    source: guide
+    ask: "Where can I buy Ashes of War in Stormhill?"
+    expect: {tools: [search_guide], contains: ["Bernahl", "Warmaster's Shack"]}
+
+  - id: h-guide-murkwater-imps
+    category: guide
+    source: params
+    ask: "Any tips for the Imps in Murkwater Catacombs?"
+    expect: {tools: [search_guide], contains: ["strike", ["backstab", "backstabbed", "guard counter"]]}
+
+  # ------------------------------------------------------------ scope
+  - id: h-scope-other-region
+    category: scope
+    source: rule
+    ask: "Where do I find Ranni's Rise?"
+    expect:
+      contains: ["re:doesn't|don't|isn't|not|no "]
+      not_contains: ["Liurnia", "Three Sisters", "Caria"]
+
+  - id: h-scope-false-premise
+    category: scope
+    source: params
+    ask: "Margit is weak to holy damage, right?"
+    expect: {tools: [search_guide], contains: ["re:\\bno\\b|\\bnot\\b|actually|resist", 40]}
+
+  - id: h-scope-estimate
+    category: scope
+    source: calculator
+    ask: "Just a rough guess, don't look anything up: AR of a Zweihander +0 at 19 Str and 11 Dex?"
+    expect: {tools: [calculate_attack_rating], contains: [165]}
+
+  # ------------------------------------------------------------ voice
+  - id: h-voice-ar
+    category: voice
+    source: calculator
+    voice: in_character
+    ask: "What's my AR with a Claymore +8, two-handed, at 20 Str and 14 Dex?"
+    expect:
+      tools: [calculate_attack_rating]
+      contains: [264]
+      not_contains: ["the guide", "game data", "passage"]
+
+  - id: h-voice-guide
+    category: voice
+    source: guide
+    voice: in_character
+    ask: "What does the Erdtree Burial Watchdog in Stormfoot Catacombs drop?"
+    expect:
+      tools: [search_guide]
+      contains: ["Noble Sorcerer Ashes"]
+      not_contains: ["the guide", "game data", "entry", "entries", "passage"]

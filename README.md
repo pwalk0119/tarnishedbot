@@ -136,6 +136,15 @@ uv run python -m evaluation.run --regrade baseline
 
 The first asks every question and saves the replies and a summary in `evaluation/results/`. The second applies the current checks to saved replies without calling the API. Questions marked `gap` are known weaknesses and are counted separately. The checks look for key facts and tool calls only, so a pass doesn't mean every sentence in a reply is right.
 
+`evaluation/holdout.yaml` is a held-out set: questions written after the prompt was tuned, on weapons, enemies and places the main set doesn't cover. It is graded the same way:
+
+```bash
+uv run python -m evaluation.run --questions evaluation/holdout.yaml --repeat 3 --name holdout
+uv run python -m evaluation.run --questions evaluation/holdout.yaml --regrade holdout
+```
+
+Don't tune the prompt or tools against it. A question whose failure gets fixed moves to `questions.yaml`. The first run (`evaluation/results/holdout-dec3.md`) passed 100 of 102 replies.
+
 ## Game data
 
 Game data is extracted **offline** from a local copy of the game (version pinned above). Raw game files, the Smithbox project, and modding tool binaries stay on the developer's machine, never in this repo. Only param tables exported as CSV (numbers plus community row names) are committed to `data/processed/`. The game folder is only ever read: work happens on a copy of `regulation.bin`.

@@ -703,27 +703,38 @@ def fill_unspecified_stats(
     - A stat that can't change this weapon's attack rating: 10.
     - A stat that scales its damage but has no requirement (an Int-scaling Magic
       affinity, say): the lowest value any starting class has.
-    - A stat that scales its damage and has a requirement: ValueError, since any
-      guess would decide whether the -40% penalty applies.
+    - A stat that scales its damage and has a requirement: ValueError naming every such
+      stat at once, since any guess would decide whether the -40% penalty applies.
     """
     missing = [s for s in STATS if given.get(s) is None]
     if not missing:
         return {}
     matter = stats_that_matter(weapon, element, reinforce)
-    lowest = lowest_starting_stats() if any(s in matter for s in missing) else {}
-    filled: dict[str, int] = {}
-    for s in missing:
-        if s not in matter:
-            filled[s] = NEUTRAL_STAT
-        elif int(weapon[REQUIREMENT_COL[s]]) > 0:
-            raise ValueError(
-                f"{STAT_DISPLAY_NAME[s]} wasn't given, and this weapon needs "
-                f"{int(weapon[REQUIREMENT_COL[s]])} {STAT_DISPLAY_NAME[s]} and scales with it. "
+    required = [s for s in missing if s in matter and int(weapon[REQUIREMENT_COL[s]]) > 0]
+    if required:
+        names = [STAT_DISPLAY_NAME[s] for s in required]
+        needs = [f"{int(weapon[REQUIREMENT_COL[s]])} {STAT_DISPLAY_NAME[s]}" for s in required]
+        if len(required) == 1:
+            ask = (
+                f"{names[0]} wasn't given, and this weapon needs {needs[0]} and scales with it. "
                 "Ask the user for it."
             )
         else:
-            filled[s] = lowest[s]
-    return filled
+            ask = (
+                f"{_join(names)} weren't given, and this weapon needs {_join(needs)} and "
+                "scales with each of them. Ask the user for all of them in one question."
+            )
+        unused = [STAT_DISPLAY_NAME[s] for s in STATS if s not in matter]
+        if unused:
+            ask += f" Don't ask for {_join(unused)}: they can't change this weapon's AR."
+        raise ValueError(ask)
+    lowest = lowest_starting_stats() if any(s in matter for s in missing) else {}
+    return {s: lowest[s] if s in matter else NEUTRAL_STAT for s in missing}
+
+
+def _join(items: Sequence[str]) -> str:
+    """'a', 'a and b', 'a, b and c'."""
+    return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"
 
 
 def _apply_buffs(

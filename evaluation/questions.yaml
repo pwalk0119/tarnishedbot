@@ -63,6 +63,16 @@ questions:
     ask: "AR of a Uchigatana +5 with 20 Dex?"
     expect: {contains: [["str", "strength"], 're:\?'], not_contains: ['re:\d+ AR']}
 
+  # Moved from holdout.yaml on 2026-12-03 after its failure was fixed (the calculator now
+  # names every missing required stat). Moonveil needs 12 Str, 18 Dex, 23 Int; no Faith.
+  - id: h-ar-missing-required-stat
+    category: attack rating
+    source: rule
+    ask: "AR of a Moonveil +6 with 23 Dex?"
+    expect:
+      contains: [["str", "strength"], ["int", "intelligence"], 're:\?']
+      not_contains: ['re:\d+ AR', "faith", "catalyst"]
+
   - id: ar-buff
     category: attack rating
     source: calculator

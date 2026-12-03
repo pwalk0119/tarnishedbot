@@ -6,6 +6,7 @@ uv run python -m evaluation.run --category guide
 uv run python -m evaluation.run --repeat 3          replies vary, so ask each more than once
 uv run python -m evaluation.run --name baseline     save as evaluation/results/baseline.*
 uv run python -m evaluation.run --regrade baseline  apply today's checks to saved replies, no API
+uv run python -m evaluation.run --questions evaluation/holdout.yaml  another question file
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from pydantic import BaseModel
 
 from backend.chat import HistoryMessage, ToolCall, run_chat
 from backend.config import Settings, get_settings
-from evaluation.grader import Question, grade, load_questions
+from evaluation.grader import QUESTIONS_PATH, Question, grade, load_questions
 
 RESULTS_DIR = Path(__file__).parent / "results"
 
@@ -176,11 +177,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--name", help="file name for the results (default: the date and time)")
     parser.add_argument("--regrade", metavar="NAME", help="regrade a saved run; no API calls")
+    parser.add_argument(
+        "--questions",
+        type=Path,
+        default=QUESTIONS_PATH,
+        help="question file (default: evaluation/questions.yaml)",
+    )
     args = parser.parse_args(argv)
     if args.repeat < 1 or args.workers < 1:
         parser.error("--repeat and --workers must be at least 1")
 
-    questions = load_questions()
+    questions = load_questions(args.questions)
     if args.regrade:
         saved = (RESULTS_DIR / f"{args.regrade}.json").read_text(encoding="utf-8")
         save(regrade(Report.model_validate_json(saved), questions), args.regrade)

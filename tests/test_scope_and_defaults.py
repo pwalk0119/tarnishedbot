@@ -64,6 +64,17 @@ def test_missing_required_scaling_stat_is_an_error() -> None:
         calculate_ar("Uchigatana", 0, None, {**NONE, "dex": 15})
 
 
+def test_every_missing_required_stat_is_named_at_once() -> None:
+    # Moonveil needs 12 Str, 18 Dex and 23 Int and scales with all three; no Faith.
+    with pytest.raises(ValueError) as err:
+        calculate_ar("Moonveil", 6, None, {**NONE, "dex": 23})
+    message = str(err.value)
+    assert "Strength and Intelligence weren't given" in message
+    assert "12 Strength and 23 Intelligence" in message
+    assert "Don't ask for Faith and Arcane: they can't change this weapon's AR." in message
+    assert "Dexterity" not in message
+
+
 def test_given_stats_are_not_assumed() -> None:
     r = calculate_ar("Longsword", 0, None, {"str": 12, "dex": 12, "int": 9, "fai": 9, "arc": 9})
     assert r.assumed_stats == {}
