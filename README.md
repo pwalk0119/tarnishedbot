@@ -74,6 +74,7 @@ guide/            Limgrave guide entries (Markdown), templates and coverage list
 evaluation/       Evaluation questions, grader, runner and saved results
 data/raw/         Local only, gitignored: Smithbox project and game extracts
 data/processed/   Committed: exported CSV tables (numbers only)
+data/user/        Local only, gitignored: saved playthrough progress (progress.json)
 tests/            pytest suite; tests/fixtures/ for in-game check values
 docs/             Design docs
 ```
@@ -138,7 +139,9 @@ uv run python -m evaluation.run --name baseline
 uv run python -m evaluation.run --regrade baseline
 ```
 
-The first asks every question and saves the replies and a summary in `evaluation/results/`. The second applies the current checks to saved replies without calling the API. Questions marked `gap` are known weaknesses and are counted separately. The checks look for key facts and tool calls only, so a pass doesn't mean every sentence in a reply is right.
+The first asks every question and saves the replies and a summary in `evaluation/results/`. The second applies the current checks to saved replies without calling the API. Add `--repeat 3` to ask each question three times, or `--only <ids>` for a few. Questions marked `gap` are known weaknesses and are counted separately. A question can also set the voice, hint level and saved progress it's asked with. The checks look for key facts and tool calls only, so a pass doesn't mean every sentence in a reply is right.
+
+The final run (`evaluation/results/final-dec4.md`) passed 183 of 183 replies: 61 questions in ten categories, three times each. The prompt was tuned on these questions, so this shows the bot does what it was tuned to do, not how it handles new ones.
 
 `evaluation/holdout.yaml` is a held-out set: questions written after the prompt was tuned, on weapons, enemies and places the main set doesn't cover. It is graded the same way:
 
@@ -147,7 +150,14 @@ uv run python -m evaluation.run --questions evaluation/holdout.yaml --repeat 3 -
 uv run python -m evaluation.run --questions evaluation/holdout.yaml --regrade holdout
 ```
 
-Don't tune the prompt or tools against it. A question whose failure gets fixed moves to `questions.yaml`. The first run (`evaluation/results/holdout-dec3.md`) passed 100 of 102 replies.
+Don't tune the prompt or tools against it. A question whose failure gets fixed moves to `questions.yaml`. The first run (`evaluation/results/holdout-dec3.md`) passed 100 of 102 replies. The three questions behind its issues were fixed and moved, so 31 held-out questions remain untested against any fix.
+
+## Known limitations
+
+- Every guide entry is still a draft, with open `[check]` markers. Catalyst scaling and stat buffs haven't been compared with the game yet.
+- Attack rating only: status effects, Ashes of War, counter hits and enemy defences aren't modelled.
+- Not built from the proposal: the side-by-side accuracy comparison with ChatGPT, stat-point advice beyond the what-if line, and both stretch goals (punish analyzer, React interface). Saved progress skips beaten bosses but doesn't hide every later area.
+- Single user, local only. Each question is a paid API call, and replies vary between runs.
 
 ## Game data
 
