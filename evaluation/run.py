@@ -63,6 +63,8 @@ def ask(client: anthropic.Anthropic, settings: Settings, q: Question) -> Attempt
                 history,
                 database_url=settings.database_url,
                 voice=q.voice,
+                hint=q.hint,
+                progress=q.progress,
             )
             # An empty reply can't be stored as history; if it's the last, it fails grading.
             if result.reply:

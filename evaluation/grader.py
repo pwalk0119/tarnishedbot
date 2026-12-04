@@ -10,7 +10,15 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from backend.chat import DEFAULT_VOICE, TOOL_HANDLERS, ToolCall, Voice
+from backend.chat import (
+    DEFAULT_HINT,
+    DEFAULT_VOICE,
+    TOOL_HANDLERS,
+    HintLevel,
+    Progress,
+    ToolCall,
+    Voice,
+)
 
 QUESTIONS_PATH = Path(__file__).parent / "questions.yaml"
 Source = Literal["in_game", "calculator", "params", "guide", "rule"]
@@ -43,6 +51,8 @@ class Question(BaseModel):
     source: Source
     ask: str | list[str] = Field(min_length=1)
     voice: Voice = DEFAULT_VOICE
+    hint: HintLevel = DEFAULT_HINT
+    progress: Progress | None = None
     gap: str | None = None
     expect: Expect
 

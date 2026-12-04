@@ -8,13 +8,17 @@ from anthropic.types import Message
 from fastapi.testclient import TestClient
 
 from backend.chat import (
+    HINT_PROMPTS,
+    HINT_RULES,
     MAX_HISTORY_MESSAGES,
     MAX_TOOL_ROUNDS,
     TOOLS,
     VOICE_PROMPTS,
     VOICE_REMINDERS,
     HistoryMessage,
+    Progress,
     build_messages,
+    reminder,
     run_chat,
     run_tool,
     system_prompt,
@@ -161,7 +165,8 @@ def test_each_voice_keeps_the_shared_rules() -> None:
     for voice, prompt in prompts.items():
         assert "Attack rating answers follow this shape" in prompt
         assert "call search_guide" in prompt
-        assert prompt.endswith(VOICE_PROMPTS[voice])
+        assert VOICE_PROMPTS[voice] in prompt
+    assert prompts["default"].endswith(VOICE_PROMPTS["default"])
     assert prompts["default"] != prompts["in_character"]
 
 
@@ -183,8 +188,81 @@ def test_switching_voice_keeps_history() -> None:
     assert [m["content"] for m in history_sent] == ["AR of a Longsword?", "Longsword +0: 120 AR"]
     assert newest["content"] == [
         {"type": "text", "text": "and two-handed?"},
-        {"type": "text", "text": VOICE_REMINDERS["in_character"]},
+        {"type": "text", "text": reminder("in_character", "explicit")},
     ]
+
+
+# ------------------------------------------------------------------ hint levels
+
+
+def test_in_character_voice_carries_the_chosen_hint_level() -> None:
+    for hint, hint_prompt in HINT_PROMPTS.items():
+        prompt = system_prompt("in_character", hint)
+        assert prompt.endswith(f"{HINT_RULES}\n\n{hint_prompt}")
+        others = [p for h, p in HINT_PROMPTS.items() if h != hint]
+        assert not any(p in prompt for p in others)
+
+
+def test_default_voice_has_no_hint_levels() -> None:
+    for hint in HINT_PROMPTS:
+        assert system_prompt("default", hint) == system_prompt("default")
+    assert HINT_RULES not in system_prompt("default")
+    assert reminder("default", "cryptic") == VOICE_REMINDERS["default"]
+
+
+def test_hint_levels_follow_the_proposal() -> None:
+    assert list(HINT_PROMPTS) == ["cryptic", "directional", "explicit"]
+    assert "never name the place" in HINT_PROMPTS["cryptic"]
+    assert "stays unnamed" in HINT_PROMPTS["directional"]
+    assert "full answer" in HINT_PROMPTS["explicit"]
+    assert "next level up" in HINT_RULES
+
+
+def test_unknown_hint_level_raises() -> None:
+    with pytest.raises(KeyError):
+        system_prompt("in_character", "vague")
+
+
+def test_newest_message_reminds_the_hint_level() -> None:
+    client = FakeClient([make_message([text("Seek the east, Tarnished.")], "end_turn")])
+    run_chat(client, MODEL, "where is the physick flask?", voice="in_character", hint="cryptic")
+    call = client.messages.calls[0]
+    assert call["system"] == system_prompt("in_character", "cryptic")
+    assert call["messages"][-1]["content"][1]["text"] == reminder("in_character", "cryptic")
+    assert "cryptic" in reminder("in_character", "cryptic")
+
+
+# ------------------------------------------------------------- playthrough progress
+
+
+def test_saved_progress_goes_into_the_system_prompt() -> None:
+    progress = Progress(
+        level=24,
+        strength=16,
+        dexterity=14,
+        defeated=["Margit, the Fell Omen"],
+        notes="Have Torrent",
+    )
+    prompt = system_prompt("default", progress=progress)
+    assert "- Rune level: 24" in prompt
+    # Stats that weren't saved stay out of the list, so they're still passed as null.
+    assert "- Stats: Strength 16, Dexterity 14\n" in prompt
+    assert "- Bosses defeated: Margit, the Fell Omen" in prompt
+    assert "Have Torrent" in prompt and "using your saved stats" in prompt
+
+
+def test_empty_progress_changes_nothing() -> None:
+    assert system_prompt("default", progress=Progress()) == system_prompt("default")
+    assert system_prompt("in_character", "cryptic", Progress(notes="  ")) == system_prompt(
+        "in_character", "cryptic"
+    )
+
+
+def test_progress_rejects_impossible_values() -> None:
+    with pytest.raises(ValueError):
+        Progress(level=0)
+    with pytest.raises(ValueError):
+        Progress(strength=100)
 
 
 def test_tool_call_round_trip() -> None:
@@ -319,6 +397,32 @@ def test_chat_endpoint_passes_voice(api: TestClient) -> None:
     resp = api.post("/chat", json={"message": "hi", "voice": "in_character"})
     assert resp.status_code == 200
     assert fake.messages.calls[0]["system"] == system_prompt("in_character")
+
+
+def test_chat_endpoint_passes_hint_and_progress(api: TestClient) -> None:
+    fake = FakeClient([make_message([text("Seek the east, Tarnished.")], "end_turn")])
+    app.dependency_overrides[get_claude_client] = lambda: fake
+    app.dependency_overrides[get_settings] = lambda: Settings(
+        anthropic_api_key="test", claude_model=MODEL
+    )
+    body = {
+        "message": "hi",
+        "voice": "in_character",
+        "hint": "directional",
+        "progress": {"level": 12, "defeated": ["Tree Sentinel"]},
+    }
+    resp = api.post("/chat", json=body)
+    assert resp.status_code == 200
+    progress = Progress(level=12, defeated=["Tree Sentinel"])
+    expected = system_prompt("in_character", "directional", progress)
+    assert fake.messages.calls[0]["system"] == expected
+
+
+def test_chat_endpoint_rejects_unknown_hint_and_bad_progress(api: TestClient) -> None:
+    app.dependency_overrides[get_claude_client] = lambda: FakeClient([])
+    assert api.post("/chat", json={"message": "hi", "hint": "vague"}).status_code == 422
+    bad = {"message": "hi", "progress": {"level": 900}}
+    assert api.post("/chat", json=bad).status_code == 422
 
 
 def test_chat_endpoint_rejects_unknown_voice(api: TestClient) -> None:

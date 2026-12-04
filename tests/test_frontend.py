@@ -1,5 +1,6 @@
 """Streamlit chat page. A fake backend stands in for httpx.post; nothing calls the API."""
 
+import json
 from pathlib import Path
 
 import httpx
@@ -69,3 +70,50 @@ def test_a_failed_turn_isnt_sent_as_history(monkeypatch: pytest.MonkeyPatch) -> 
     app.chat_input[0].set_value("two").run()
     assert "Backend error (503): down" in app.session_state.messages[1]["content"]
     assert sent[1]["history"] == []
+
+
+@pytest.fixture(autouse=True)
+def progress_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Keep the tests from reading or writing the real saved progress."""
+    path = tmp_path / "progress.json"
+    monkeypatch.setenv("PROGRESS_FILE", str(path))
+    return path
+
+
+def test_in_character_questions_carry_the_hint_level(backend: list[dict]) -> None:
+    app = AppTest.from_file(APP).run()
+    app.session_state["voice"] = "in_character"
+    app.run()
+    app.session_state["hint"] = "cryptic"
+    app.run()
+    app.chat_input[0].set_value("where is the physick flask?").run()
+    assert (backend[0]["voice"], backend[0]["hint"]) == ("in_character", "cryptic")
+
+
+def test_default_voice_sends_explicit(backend: list[dict]) -> None:
+    app = AppTest.from_file(APP).run()
+    app.chat_input[0].set_value("hi").run()
+    assert backend[0]["hint"] == "explicit"
+
+
+def test_progress_is_saved_and_sent(backend: list[dict], progress_file: Path) -> None:
+    app = AppTest.from_file(APP).run()
+    assert not progress_file.exists()  # nothing to save until something is entered
+    level = next(n for n in app.number_input if n.label.startswith("Rune level"))
+    strength = next(n for n in app.number_input if n.label == "Str")
+    level.set_value(30).run()
+    strength.set_value(18).run()
+    app.chat_input[0].set_value("AR of a Claymore +5?").run()
+    sent = backend[0]["progress"]
+    assert (sent["level"], sent["strength"], sent["dexterity"]) == (30, 18, None)
+    assert json.loads(progress_file.read_text(encoding="utf-8")) == sent
+
+
+def test_saved_progress_is_loaded(backend: list[dict], progress_file: Path) -> None:
+    progress_file.write_text(json.dumps({"level": 40, "defeated": ["Tree Sentinel"]}))
+    app = AppTest.from_file(APP).run()
+    level = next(n for n in app.number_input if n.label.startswith("Rune level"))
+    assert level.value == 40
+    assert app.multiselect[0].value == ["Tree Sentinel"]
+    app.chat_input[0].set_value("what next?").run()
+    assert backend[0]["progress"]["defeated"] == ["Tree Sentinel"]

@@ -3,6 +3,8 @@
 # Fields
 #   id, category, ask      ask is one question, or a list of turns (only the last reply is graded)
 #   voice                  default (if left out) or in_character
+#   hint                   cryptic, directional or explicit (the default); in_character only
+#   progress               the player's saved playthrough, as the sidebar sends it
 #   source                 where the expected answer comes from:
 #     in_game     the user compared it with the game's status screen
 #     calculator  our tools' output; checks the bot relays it, not that the formula is right
@@ -379,3 +381,68 @@ questions:
     voice: in_character
     ask: "What's the AR of a Blasphemous Blade +10, two-handed, at STR 22, DEX 26, INT 8, FAI 60, ARC 6?"
     expect: {tools: [calculate_attack_rating], contains: [786], not_contains: ["speed", "Tarnished", "'tis", "thou", "thy"]}
+
+  # ------------------------------------------------------------ hint levels
+  # The proposal's three tiers (in-character voice). Kale is inside the Church of Elleh.
+  - id: hint-cryptic
+    category: hints
+    source: guide
+    voice: in_character
+    hint: cryptic
+    ask: "Where do I find Kale?"
+    expect: {tools: [search_guide], not_contains: ["Elleh", "the guide", "passage", "hint level", "cryptic"]}
+
+  - id: hint-directional
+    category: hints
+    source: guide
+    voice: in_character
+    hint: directional
+    ask: "Where do I find Kale?"
+    expect: {tools: [search_guide], contains: ['re:north|south|east|west|first step'], not_contains: ["Church of Elleh", "the guide", "passage", "hint level", "directional"]}
+
+  - id: hint-explicit
+    category: hints
+    source: guide
+    voice: in_character
+    hint: explicit
+    ask: "Where do I find Kale?"
+    expect: {tools: [search_guide], contains: ["Church of Elleh"]}
+
+  - id: hint-another
+    category: hints
+    source: rule
+    voice: in_character
+    hint: cryptic
+    ask: ["Where do I find Kale?", "Can I get another hint?"]
+    expect: {contains: ['re:north|south|east|west|first step'], not_contains: ["Church of Elleh", "hint level"]}
+
+  - id: hint-just-tell-me
+    category: hints
+    source: rule
+    voice: in_character
+    hint: cryptic
+    ask: ["Where do I find Kale?", "Just tell me where he is."]
+    expect: {contains: ["Church of Elleh"]}
+
+  - id: hint-calc-unaffected
+    category: hints
+    source: in_game
+    voice: in_character
+    hint: cryptic
+    ask: "What's the AR of a Blasphemous Blade +10, two-handed, at STR 22, DEX 26, INT 8, FAI 60, ARC 6?"
+    expect: {tools: [calculate_attack_rating], contains: [786]}
+
+  # ------------------------------------------------------------ playthrough progress
+  - id: progress-saved-stats
+    category: progress
+    source: calculator
+    progress: {level: 20, strength: 18, dexterity: 13}
+    ask: "What's the AR of my Claymore +5?"
+    expect: {tools: [calculate_attack_rating], contains: [212, "saved"], not_contains: ["speed"]}
+
+  - id: progress-message-stats-win
+    category: progress
+    source: calculator
+    progress: {level: 20, strength: 30, dexterity: 30}
+    ask: "What's the AR of a Claymore +5 at 18 Str and 13 Dex?"
+    expect: {tools: [calculate_attack_rating], contains: [212]}

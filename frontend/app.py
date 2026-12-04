@@ -6,6 +6,8 @@ Run from the project root:
 
 import json
 import os
+import re
+from pathlib import Path
 
 import httpx
 import streamlit as st
@@ -20,9 +22,43 @@ st.title("TarnishedBot")
 st.caption("Your guide to Limgrave. Game data: Elden Ring 1.17.2 / regulation 1.17.3.")
 
 VOICES = {"default": "Default mode", "in_character": "In-character"}
+HINTS = {"cryptic": "Cryptic", "directional": "Directional", "explicit": "Explicit"}
+STATS = ["strength", "dexterity", "intelligence", "faith", "arcane"]
+ROOT = Path(__file__).resolve().parents[1]
+# Saved on this machine so progress survives a page reload or restart.
+PROGRESS_FILE = Path(os.getenv("PROGRESS_FILE", ROOT / "data" / "user" / "progress.json"))
+
+
+def guide_bosses() -> list[str]:
+    """Boss and field boss names from the guide, for the 'bosses defeated' picker."""
+    names = []
+    for folder in ("boss", "field_boss"):
+        for path in sorted((ROOT / "guide" / "entries" / folder).glob("*.md")):
+            if m := re.search(r"^title:\s*(.+)$", path.read_text(encoding="utf-8"), re.M):
+                names.append(m.group(1).strip())
+    return names
+
+
+def load_progress() -> dict:
+    try:
+        data = json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_progress(progress: dict) -> None:
+    try:
+        PROGRESS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        PROGRESS_FILE.write_text(json.dumps(progress, indent=2), encoding="utf-8")
+    except OSError as exc:
+        st.sidebar.warning(f"Couldn't save your progress: {exc}")
+
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
+if "progress" not in st.session_state:
+    st.session_state.progress = load_progress()
 
 # Switching voice keeps the chat: messages live in session_state, and the voice
 # only changes how the next reply is written.
@@ -38,6 +74,47 @@ with st.sidebar:
         )
         or "default"
     )
+    hint = "explicit"
+    if voice == "in_character":
+        hint = (
+            st.segmented_control(
+                "Hints",
+                options=list(HINTS),
+                format_func=HINTS.get,
+                default="explicit",
+                key="hint",
+                help="How much a guide answer gives away: a cryptic riddle, directions, or "
+                "the full answer. Ask for another hint to go one level clearer.",
+            )
+            or "explicit"
+        )
+
+    saved = st.session_state.progress
+    with st.expander("Your playthrough", expanded=False):
+        st.caption("Saved on this computer. Used to fill in your stats and skip what you've done.")
+        level = st.number_input("Rune level (0 = not set)", 0, 713, saved.get("level") or 0)
+        cols = st.columns(5)
+        stats = {}
+        for col, stat in zip(cols, STATS, strict=True):
+            stats[stat] = col.number_input(stat[:3].title(), 0, 99, saved.get(stat) or 0)
+        bosses = guide_bosses()
+        defeated = st.multiselect(
+            "Bosses defeated",
+            options=sorted(set(bosses) | set(saved.get("defeated", []))),
+            default=saved.get("defeated", []),
+            accept_new_options=True,
+        )
+        notes = st.text_area("Notes (items, where you are)", saved.get("notes", ""), max_chars=1000)
+    progress = {
+        "level": level or None,
+        **{s: v or None for s, v in stats.items()},
+        "defeated": defeated,
+        "notes": notes,
+    }
+    unchanged = {"level": None, **dict.fromkeys(STATS), "defeated": [], "notes": "", **saved}
+    if progress != unchanged:
+        st.session_state.progress = progress
+        save_progress(progress)
 
 
 def show_tool_calls(calls: list[dict]) -> None:
@@ -82,6 +159,8 @@ def ask_backend(messages: list[dict], index: int) -> dict:
                 "message": question["content"],
                 "history": history,
                 "voice": question.get("voice", "default"),
+                "hint": question.get("hint", "explicit"),
+                "progress": st.session_state.progress,
             },
             timeout=REQUEST_TIMEOUT,
         )
@@ -99,7 +178,9 @@ def ask_backend(messages: list[dict], index: int) -> dict:
 # (the voice switch, say) restarts this script and abandons a request in flight, so
 # each run answers whatever question is still unanswered instead of losing it.
 if prompt := st.chat_input("Ask about Limgrave..."):
-    st.session_state.messages.append({"role": "user", "content": prompt, "voice": voice})
+    st.session_state.messages.append(
+        {"role": "user", "content": prompt, "voice": voice, "hint": hint}
+    )
 
 messages = st.session_state.messages
 pending = first_unanswered(messages)

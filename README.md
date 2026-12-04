@@ -19,9 +19,11 @@ Elden Ring never shows how its damage numbers are built. Answering a question li
   - ranking by AR for a build.
 - **Stance damage:** per attack, and how many hits break an enemy's stance.
 - **Starting classes and keepsakes:** taken from game data.
-- **Limgrave guide:** answers about places, bosses, enemies, NPCs and items, drawn from 23 written guide entries through hybrid search. Draft entries are flagged in the reply.
+- **Limgrave guide:** answers about places, bosses, enemies, NPCs and items, drawn from 29 written guide entries through hybrid search. Draft entries are flagged in the reply.
 - **Honest gaps:** questions outside the guide or data get a one-line "not covered" reply instead of a guess. Shadow of the Erdtree (DLC) weapons are refused.
 - **Two voices:** Default (terse) and In-character. You can switch mid-conversation without losing the chat.
+- **Hint mode:** in the In-character voice, guide answers come at one of three levels: Cryptic (a riddle), Directional (which way to go, without the name) or Explicit (the full answer). Ask for "another hint" to go one level clearer.
+- **Playthrough memory:** save your level, stats, bosses defeated and notes. Attack-rating questions that leave out stats use the saved ones, and the bot skips bosses you've already beaten.
 - **Transparency:** every reply shows which tools ran and with what inputs.
 
 ## Technologies
@@ -43,6 +45,8 @@ The app is a single chat page in the browser (http://localhost:8501):
 - **Chat area:** type a question in the box at the bottom ("Ask about Limgrave..."). Replies appear as chat bubbles.
 - **Tools used:** under each reply, a "Tools used (n)" expander lists every tool call with its JSON inputs, marked ok or error.
 - **Voice:** a sidebar switch toggles between *Default mode* and *In-character*. The chat history is kept when you switch.
+- **Hints:** shown under the voice switch when In-character is on: *Cryptic*, *Directional* or *Explicit* (the default).
+- **Your playthrough:** a sidebar panel for rune level, the five damage stats (0 = not set), bosses defeated and notes. It's saved to `data/user/progress.json` (not committed) and sent with every question.
 - **Errors:** if the backend or the Claude API is unreachable, the reply says so, and the question can be asked again.
 
 There are no accounts or logins, so no test account is needed.

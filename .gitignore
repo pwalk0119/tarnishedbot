@@ -51,3 +51,6 @@ oo2core_*.dll
 .idea/
 .DS_Store
 Thumbs.db
+
+# --- Per-user app data (saved playthrough progress) ---
+data/user/
