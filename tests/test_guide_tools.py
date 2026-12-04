@@ -239,3 +239,13 @@ def test_enemy_damage_weaknesses() -> None:
     (beastman,) = [v for v in gd.enemy("Beastman of Farum Azula") if v.id == 39701910]
     weak, strong = beastman.weaknesses()
     assert "fire +20%" in weak and "lightning -20%" in strong
+
+
+def test_world_xz_for_medium_and_large_tiles() -> None:
+    # Parts in larger tiles are named after their small tile; both land where the name says.
+    def small_tile(map_id: str, x: float, z: float) -> tuple[int, int]:
+        wx, wz = gd.world_xz(map_id, x, z)
+        return int((wx + 128) // 256), int((wz + 128) // 256)
+
+    assert small_tile("m60_21_19_01", 74.87, -165.4) == (43, 38)
+    assert small_tile("m60_12_13_02", -266.94, 328.52) == (48, 55)

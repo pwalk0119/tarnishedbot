@@ -46,7 +46,7 @@ Stormveil Castle is listed once, under Subregions.
 | Chapel of Anticipation | todo |
 | Church of Elleh | draft |
 | Gatefront Ruins | draft |
-| Stormgate | todo |
+| Stormgate | draft |
 | Stormhill Shack | todo |
 | Warmaster's Shack | todo |
 | Limgrave Colosseum | todo |
@@ -58,7 +58,7 @@ Stormveil Castle is listed once, under Subregions.
 | Divine Tower of Limgrave | todo |
 | Church of Dragon Communion | todo |
 | Dragon-Burnt Ruins | todo |
-| Waypoint Ruins | todo |
+| Waypoint Ruins | draft |
 | Mistwood Ruins | todo |
 | Minor Erdtree (Limgrave) | todo |
 | Forlorn Hound Evergaol | todo |
@@ -130,10 +130,10 @@ Stranded Graveyard is listed once, under Subregions.
 
 | Entry | Status |
 |---|---|
-| Demi-Human | todo |
-| Godrick Footsoldier | todo |
+| Demi-Human | draft |
+| Godrick Footsoldier | draft |
 | Godrick Soldier | draft |
-| Godrick Knight | todo |
+| Godrick Knight | draft |
 | Kaiden Sellsword | todo |
 | Mad Pumpkin Head | todo |
 | Guardian Golem | todo |
@@ -142,7 +142,7 @@ Stranded Graveyard is listed once, under Subregions.
 | Wandering Noble | todo |
 | Spirit Jellyfish | todo |
 | Skeleton | todo |
-| Wolf | todo |
+| Wolf | draft |
 | Giant Crab | todo |
 | Crab | todo |
 | Bear | todo |

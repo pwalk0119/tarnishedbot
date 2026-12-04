@@ -481,11 +481,23 @@ def placements_available(data_dir: Path = PROCESSED_DIR) -> bool:
 
 
 def world_xz(map_id: str, x: float, z: float) -> tuple[float, float] | None:
-    """Open-world tile coordinates -> world coordinates. None for dungeon maps."""
-    m = re.match(r"^m60_(\d\d)_(\d\d)_00$", map_id)
+    """Open-world tile coordinates -> world coordinates. None for dungeon maps.
+
+    Small tiles (_00, 256 m) give X*256 + x. Medium (_01, 512 m) and large (_02, 1024 m)
+    tiles are centered on their tile, so they map to X*size + size/2 - 128 + x in the same
+    frame. Checked on two placements whose part names carry their small tile: a Kaiden
+    Sellsword in m60_21_19_01 lands in m60_43_38, and a Night's Cavalry in m60_12_13_02
+    lands in m60_48_55.
+    """
+    m = re.match(r"^m60_(\d\d)_(\d\d)_(0[012])$", map_id)
     if not m:
         return None
-    return int(m.group(1)) * TILE_SIZE + x, int(m.group(2)) * TILE_SIZE + z
+    size = TILE_SIZE * (1, 2, 4)[int(m.group(3))]
+    offset = 0.0 if size == TILE_SIZE else size / 2 - TILE_SIZE / 2
+    return (
+        int(m.group(1)) * size + offset + x,
+        int(m.group(2)) * size + offset + z,
+    )
 
 
 def _grace_xz(g: Grace) -> tuple[float, float]:

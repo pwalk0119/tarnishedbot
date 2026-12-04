@@ -33,9 +33,11 @@ from pipeline.load_params import PROCESSED_DIR
 
 WITCHY = Path("C:/EldenTools/WitchyBND-3.0.1.0/WitchyBND.exe")
 OUTPUT = PROCESSED_DIR / "MapPlacements.csv"
-# Base-game legacy dungeons, catacombs, caves, tunnels, towers, and small open-world tiles.
-# m61 (Shadow of the Erdtree) and the _99 / _01 / _02 variants are skipped.
-MAP_RE = re.compile(r"^(m1\d_\d\d_00_00|m3\d_\d\d_00_00|m60_\d\d_\d\d_00)\.msb\.dcx$")
+# Base-game legacy dungeons, catacombs, caves, tunnels, towers, and the open world at all
+# three tile sizes: _00 small (256 m), _01 medium (512 m), _02 large (1024 m). Field bosses
+# such as the Limgrave Tree Sentinel are placed in the larger tiles. m61 (Shadow of the
+# Erdtree) and the _99 variants are skipped.
+MAP_RE = re.compile(r"^(m1\d_\d\d_00_00|m3\d_\d\d_00_00|m60_\d\d_\d\d_0[012])\.msb\.dcx$")
 ASSET_RE = re.compile(r"^AEG(\d{3})_(\d{3})_")
 BATCH = 20
 BATCH_TIMEOUT = 600  # seconds
