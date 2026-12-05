@@ -68,3 +68,22 @@ def test_run_tool_sweep() -> None:
     out, is_error = run_tool("search_weapon_scaling", args)
     assert not is_error
     assert json.loads(out)["total_matches"] == 1
+
+
+def test_upgrade_type_filter() -> None:
+    somber = search_weapon_scaling("any", "E", upgrade_type="somber", limit=1000)
+    regular = search_weapon_scaling("any", "E", upgrade_type="regular", limit=1000)
+    both = search_weapon_scaling("any", "E", limit=1000)
+    assert somber.matches and {m.upgrade_type for m in somber.matches} == {"somber"}
+    assert {m.max_upgrade_level for m in somber.matches} == {10}
+    assert regular.matches and {m.upgrade_type for m in regular.matches} == {"regular"}
+    # Weapons that can't be upgraded (the Meteorite Staff) only show up in "both".
+    assert both.total_matches > somber.total_matches + regular.total_matches
+    assert "Meteorite Staff" in {m.weapon for m in both.matches}
+
+
+def test_somber_search_with_an_affinity_says_why_its_empty() -> None:
+    r = search_weapon_scaling("str", "E", affinity="Heavy", upgrade_type="somber")
+    assert r.total_matches == 0 and "can't take an affinity" in (r.note or "")
+    with pytest.raises(ValueError, match="upgrade_type"):
+        search_weapon_scaling("str", "E", upgrade_type="unique")

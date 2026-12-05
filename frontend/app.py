@@ -59,6 +59,9 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 if "progress" not in st.session_state:
     st.session_state.progress = load_progress()
+# Bumped by "Clear all" so every playthrough field is recreated empty.
+if "progress_gen" not in st.session_state:
+    st.session_state.progress_gen = 0
 
 # Switching voice keeps the chat: messages live in session_state, and the voice
 # only changes how the next reply is written.
@@ -90,21 +93,49 @@ with st.sidebar:
         )
 
     saved = st.session_state.progress
+    gen = st.session_state.progress_gen
     with st.expander("Your playthrough", expanded=False):
         st.caption("Saved on this computer. Used to fill in your stats and skip what you've done.")
-        level = st.number_input("Rune level (0 = not set)", 0, 713, saved.get("level") or 0)
+        level = st.number_input(
+            "Rune level (0 = not set)", 0, 713, saved.get("level") or 0, key=f"level_{gen}"
+        )
         cols = st.columns(5)
         stats = {}
         for col, stat in zip(cols, STATS, strict=True):
-            stats[stat] = col.number_input(stat[:3].title(), 0, 99, saved.get(stat) or 0)
+            stats[stat] = col.number_input(
+                stat[:3].title(), 0, 99, saved.get(stat) or 0, key=f"{stat}_{gen}"
+            )
         bosses = guide_bosses()
         defeated = st.multiselect(
             "Bosses defeated",
             options=sorted(set(bosses) | set(saved.get("defeated", []))),
             default=saved.get("defeated", []),
             accept_new_options=True,
+            key=f"defeated_{gen}",
         )
-        notes = st.text_area("Notes (items, where you are)", saved.get("notes", ""), max_chars=1000)
+        notes = st.text_area(
+            "Notes (items, where you are)",
+            saved.get("notes", ""),
+            max_chars=1000,
+            key=f"notes_{gen}",
+        )
+        anything = bool(level or any(stats.values()) or defeated or notes.strip())
+        if not st.session_state.get("confirm_clear"):
+            if st.button("Clear all", key="clear_progress", disabled=not anything):
+                st.session_state.confirm_clear = True
+                st.rerun()
+        else:
+            st.warning("Clear your rune level, stats, bosses and notes? This can't be undone.")
+            yes, cancel = st.columns(2)
+            if yes.button("Yes, clear all", key="clear_yes", type="primary"):
+                st.session_state.progress = {}
+                save_progress({})
+                st.session_state.progress_gen += 1
+                st.session_state.confirm_clear = False
+                st.rerun()
+            if cancel.button("Cancel", key="clear_cancel"):
+                st.session_state.confirm_clear = False
+                st.rerun()
     progress = {
         "level": level or None,
         **{s: v or None for s, v in stats.items()},

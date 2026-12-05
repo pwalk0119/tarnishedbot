@@ -114,7 +114,11 @@ affinity. For early-game questions use upgrade level 0 and Standard affinity, an
 with the best of top_starting_weapons and the class that starts with it, because where \
 other weapons are found isn't known unless search_guide says so. Don't call a weapon \
 early, late or easy to get from memory. Relay the note rank_weapons returns about what \
-attack rating leaves out; it belongs only in answers that used rank_weapons.
+attack rating leaves out; it belongs only in answers that used rank_weapons. \
+Somber weapons (upgraded with Somber Smithing Stones, max +10, no affinities) and regular \
+weapons (Smithing Stones, max +25) are told apart by upgrade_type. When the user asks for \
+one kind, pass it; a level like "+10" for somber weapons is the somber level. Say which \
+kind the list covers.
 
 How stance works: each hit deals stance damage, and when an enemy's stance bar runs out its \
 stance breaks, leaving it open to a critical hit. calculate_stance_damage lists stance damage \
@@ -380,6 +384,15 @@ _LEVEL_PROP = {
 }
 
 
+_UPGRADE_TYPE_PROP = {
+    "type": "string",
+    "enum": ["regular", "somber", "both"],
+    "description": "Which weapons: 'regular' (upgraded with Smithing Stones, max +25), "
+    "'somber' (Somber Smithing Stones, max +10, no affinities), or 'both'. Use 'both' unless "
+    "the user asked for one kind.",
+}
+
+
 def _stat_prop(name: str) -> dict[str, Any]:
     return {
         "type": ["integer", "null"],
@@ -517,8 +530,9 @@ TOOLS: list[dict[str, Any]] = [
                     "description": "One weapon's name to check across its affinities, or '' to "
                     "sweep every weapon.",
                 },
+                "upgrade_type": _UPGRADE_TYPE_PROP,
             },
-            "required": ["stat", "min_grade", "affinity", "weapon"],
+            "required": ["stat", "min_grade", "affinity", "weapon", "upgrade_type"],
             "additionalProperties": False,
         },
     },
@@ -545,8 +559,10 @@ TOOLS: list[dict[str, Any]] = [
                 "arcane": _stat_prop("Arcane"),
                 "upgrade_level": {
                     "type": "integer",
-                    "description": "Regular weapon level 0-25; somber weapons use the matching "
-                    "somber level. 0 if the question is about the early game.",
+                    "description": "For upgrade_type 'somber': the somber level, 0-10. "
+                    "Otherwise the regular level, 0-25; with 'both', somber weapons use the "
+                    "matching somber level (+25 regular = +10 somber). 0 if the question is "
+                    "about the early game.",
                 },
                 "affinity": {
                     "type": "string",
@@ -554,6 +570,7 @@ TOOLS: list[dict[str, Any]] = [
                     "description": "'Standard' unless the user named one.",
                 },
                 "two_handed": {"type": "boolean", "description": "True if two-handing."},
+                "upgrade_type": _UPGRADE_TYPE_PROP,
             },
             "required": [
                 "focus_stat",
@@ -565,6 +582,7 @@ TOOLS: list[dict[str, Any]] = [
                 "upgrade_level",
                 "affinity",
                 "two_handed",
+                "upgrade_type",
             ],
             "additionalProperties": False,
         },
@@ -702,6 +720,7 @@ def _run_scaling_search(args: dict[str, Any], database_url: str | None) -> str:
         None if affinity in (None, "", "any") else affinity,
         # Claude sometimes sends "''" for an empty name.
         str(args.get("weapon") or "").strip(" '\"") or None,
+        args.get("upgrade_type") or "both",
     )
     return result.model_dump_json(exclude_none=True)
 
@@ -719,6 +738,7 @@ def _run_rank_weapons(args: dict[str, Any], database_url: str | None) -> str:
         int(args["upgrade_level"]),
         args["affinity"],
         bool(args["two_handed"]),
+        args.get("upgrade_type") or "both",
     )
     return result.model_dump_json()
 

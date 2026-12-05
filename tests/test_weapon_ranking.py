@@ -85,3 +85,35 @@ def test_zero_stats_count_as_not_given() -> None:
     out, is_error = run_tool("calculate_attack_rating", args)
     assert not is_error
     assert json.loads(out)["assumed_stats"] == {"int": 10, "fai": 10, "arc": 10}
+
+
+def test_somber_only_ranks_somber_weapons_at_the_somber_level() -> None:
+    stats = dict.fromkeys(["str", "dex", "int", "fai", "arc"], 99)
+    r = rank_weapons("str", stats, 10, upgrade_type="somber", limit=1000)
+    assert r.top and r.upgrade_type == "somber"
+    assert {(w.upgrade_type, w.upgrade_level) for w in r.top} == {("somber", 10)}
+    for w in r.top[:3]:
+        assert calculate_ar(w.weapon, 10, None, stats).total == w.attack_rating
+
+
+def test_regular_only_leaves_out_somber_weapons() -> None:
+    r = rank_weapons("str", upgrade_level=25, upgrade_type="regular", limit=1000)
+    assert r.top and {w.upgrade_type for w in r.top} == {"regular"}
+    assert {w.upgrade_level for w in r.top} == {25}
+
+
+def test_both_mixes_the_two_kinds_at_matching_levels() -> None:
+    r = rank_weapons("str", upgrade_level=25, limit=1000)
+    assert {(w.upgrade_type, w.upgrade_level) for w in r.top} == {("regular", 25), ("somber", 10)}
+
+
+def test_somber_weapons_take_no_affinity() -> None:
+    with pytest.raises(ValueError, match="Somber weapons can't take an affinity"):
+        rank_weapons("str", upgrade_level=10, affinity="Heavy", upgrade_type="somber")
+    with pytest.raises(ValueError, match="0..10 for somber"):
+        rank_weapons("str", upgrade_level=25, upgrade_type="somber")
+    with pytest.raises(ValueError, match="upgrade_type"):
+        rank_weapons("str", upgrade_type="unique")
+    heavy = rank_weapons("str", upgrade_level=25, affinity="Heavy", limit=1000)
+    assert {w.upgrade_type for w in heavy.top} == {"regular"}
+    assert "Somber weapons can't take an affinity" in heavy.note

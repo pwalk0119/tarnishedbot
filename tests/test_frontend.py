@@ -117,3 +117,26 @@ def test_saved_progress_is_loaded(backend: list[dict], progress_file: Path) -> N
     assert app.multiselect[0].value == ["Tree Sentinel"]
     app.chat_input[0].set_value("what next?").run()
     assert backend[0]["progress"]["defeated"] == ["Tree Sentinel"]
+
+
+def test_clear_all_asks_first_then_empties_the_playthrough(
+    backend: list[dict], progress_file: Path
+) -> None:
+    progress_file.write_text(
+        json.dumps({"level": 40, "strength": 18, "defeated": ["Tree Sentinel"], "notes": "x"})
+    )
+    app = AppTest.from_file(APP).run()
+    app.button(key="clear_progress").click().run()
+    assert "can't be undone" in app.warning[0].value
+    app.button(key="clear_cancel").click().run()  # cancel keeps everything
+    assert json.loads(progress_file.read_text(encoding="utf-8"))["level"] == 40
+    assert not app.warning
+
+    app.button(key="clear_progress").click().run()
+    app.button(key="clear_yes").click().run()
+    assert json.loads(progress_file.read_text(encoding="utf-8")) == {}
+    assert all(n.value == 0 for n in app.number_input)
+    assert app.multiselect[0].value == [] and app.text_area[0].value == ""
+    assert app.button(key="clear_progress").disabled  # nothing left to clear
+    app.chat_input[0].set_value("what next?").run()
+    assert backend[0]["progress"] == {}

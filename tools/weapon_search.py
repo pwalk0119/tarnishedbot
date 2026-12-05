@@ -33,6 +33,10 @@ from tools.weapon_lookup import GRADE_THRESHOLDS, scaling_grade
 GRADES = tuple(letter for _, letter in reversed(GRADE_THRESHOLDS))  # E, D, C, B, A, S
 GRADE_MIN = {letter: value for value, letter in GRADE_THRESHOLDS}
 DEFAULT_LIMIT = 30
+MAX_SOMBER_LEVEL = 10
+# Which upgrade material a search covers: Smithing Stones (+25), Somber Smithing
+# Stones (+10), or both.
+UPGRADE_TYPES = ("regular", "somber", "both")
 
 
 class ScalingMatch(BaseModel):
@@ -40,6 +44,7 @@ class ScalingMatch(BaseModel):
     affinity: str
     stat: str
     max_upgrade_level: int
+    upgrade_type: str
     best_scaling: float
     best_grade: str
     # First upgrade level at which each grade is reached, e.g. {"C": 0, "B": 8, "A": 15}.
@@ -50,6 +55,7 @@ class ScalingSearchResult(BaseModel):
     stat: str
     min_grade: str
     affinity: str
+    upgrade_type: str
     weapon: str | None
     total_matches: int
     matches: list[ScalingMatch]
@@ -74,6 +80,26 @@ def _family_rates(directory: str) -> dict[int, list[dict[str, float]]]:
             levels.append({s: float(row[SCALING_RATE_COL[s]]) for s in STATS})
         families[start] = levels
     return families
+
+
+def upgrade_type_of(max_level: int) -> str:
+    """'regular' (Smithing Stones, +25), 'somber' (Somber Smithing Stones, +10), or 'none'
+    for the few weapons that can't be upgraded."""
+    if max_level == MAX_UPGRADE_LEVEL:
+        return "regular"
+    if max_level == MAX_SOMBER_LEVEL:
+        return "somber"
+    return "none"
+
+
+def check_upgrade_type(upgrade_type: str) -> str:
+    if upgrade_type not in UPGRADE_TYPES:
+        raise ValueError(f"upgrade_type must be one of {', '.join(UPGRADE_TYPES)}")
+    return upgrade_type
+
+
+def wanted_upgrade_type(kind: str, wanted: str) -> bool:
+    return wanted == "both" or kind == wanted
 
 
 def is_player_weapon(tables: ParamTables, wid: int) -> bool:
@@ -101,6 +127,7 @@ def search_weapon_scaling(
     min_grade: str,
     affinity: str | None = None,
     weapon: str | None = None,
+    upgrade_type: str = "both",
     *,
     limit: int = DEFAULT_LIMIT,
     directory: str | Path | None = None,
@@ -108,7 +135,8 @@ def search_weapon_scaling(
     """Weapons whose scaling in stat (or any stat) reaches min_grade at some upgrade level.
 
     Sorted by best scaling value, highest first. affinity limits the search to one
-    affinity; weapon limits it to that weapon's affinity variants.
+    affinity; weapon limits it to that weapon's affinity variants; upgrade_type to
+    regular weapons, somber weapons, or both.
     """
     stats = STATS if stat == "any" else (stat,)
     if stat != "any" and stat not in STATS:
@@ -117,6 +145,7 @@ def search_weapon_scaling(
     if grade not in GRADE_MIN:
         raise ValueError(f"min_grade must be one of {', '.join(GRADES)}")
     wanted_affinity = normalize_affinity(affinity) if affinity else None
+    check_upgrade_type(upgrade_type)
 
     tables = load_tables(directory)
     families = _family_rates(str(Path(directory) if directory else _data_dir()))
@@ -131,6 +160,9 @@ def search_weapon_scaling(
             continue
         levels = families.get(int(row["reinforceTypeId"]))
         if not levels:
+            continue
+        kind = upgrade_type_of(len(levels) - 1)
+        if not wanted_upgrade_type(kind, upgrade_type):
             continue
         for s in stats:
             correct = float(row[SCALING_COL[s]])
@@ -151,6 +183,7 @@ def search_weapon_scaling(
                     affinity=aff,
                     stat=s,
                     max_upgrade_level=len(levels) - 1,
+                    upgrade_type=kind,
                     best_scaling=round(best, 2),
                     best_grade=scaling_grade(best),
                     grade_from_level=reached,
@@ -161,12 +194,15 @@ def search_weapon_scaling(
     note = None
     if weapon and not _weapon_ids(tables, weapon):
         note = f"{weapon} is not a base-game player weapon (DLC weapons aren't covered)."
+    elif upgrade_type == "somber" and wanted_affinity not in (None, "Standard"):
+        note = "Somber weapons can't take an affinity, so none match this one."
     elif len(matches) > limit:
         note = f"Showing the top {limit} of {len(matches)} by scaling; narrow by stat or affinity."
     return ScalingSearchResult(
         stat=stat,
         min_grade=grade,
         affinity=wanted_affinity or "any",
+        upgrade_type=upgrade_type,
         weapon=weapon or None,
         total_matches=len(matches),
         matches=matches[:limit],

@@ -28,9 +28,15 @@ from tools.attack_rating import (
     normalize_affinity,
 )
 from tools.starting_classes import starting_classes
-from tools.weapon_search import _family_rates, _weapon_ids
+from tools.weapon_search import (
+    MAX_SOMBER_LEVEL,
+    _family_rates,
+    _weapon_ids,
+    check_upgrade_type,
+    upgrade_type_of,
+    wanted_upgrade_type,
+)
 
-MAX_SOMBER_LEVEL = 10
 # EquipParamWeapon.wepType values left out: unarmed, bows, crossbows, ballistas,
 # staffs, seals, shields and torches.
 NON_MELEE_TYPES = {33, 50, 51, 53, 55, 56, 57, 61, 65, 67, 69, 87}
@@ -48,6 +54,7 @@ class RankedWeapon(BaseModel):
     weapon: str
     affinity: str
     upgrade_level: int
+    upgrade_type: str
     attack_rating: int
     # Starting classes that begin with it, so it's available from the first minute.
     starting_classes: list[str]
@@ -56,6 +63,7 @@ class RankedWeapon(BaseModel):
 class WeaponRanking(BaseModel):
     focus_stat: str
     affinity: str
+    upgrade_type: str
     two_handed: bool
     stats: dict[str, int]
     assumed_stats: dict[str, int]
@@ -102,18 +110,31 @@ def rank_weapons(
     upgrade_level: int = 0,
     affinity: str | None = None,
     two_handed: bool = False,
+    upgrade_type: str = "both",
     *,
     limit: int = DEFAULT_LIMIT,
     directory: str | Path | None = None,
 ) -> WeaponRanking:
     """Highest attack rating first, among weapons whose main scaling stat is focus_stat
-    and whose requirements are met. upgrade_level is the regular (+25) level; somber
-    weapons use the matching somber level."""
+    and whose requirements are met.
+
+    upgrade_type picks regular weapons (Smithing Stones), somber weapons (Somber Smithing
+    Stones) or both. For 'somber', upgrade_level is the somber level (0-10). Otherwise it's
+    the regular level (0-25), and in 'both' somber weapons use the matching somber level.
+    """
     if focus_stat not in STATS:
         raise ValueError(f"focus_stat must be one of {', '.join(STATS)}")
-    if not 0 <= upgrade_level <= MAX_UPGRADE_LEVEL:
-        raise ValueError(f"upgrade_level must be 0..{MAX_UPGRADE_LEVEL}")
+    check_upgrade_type(upgrade_type)
+    max_level = MAX_SOMBER_LEVEL if upgrade_type == "somber" else MAX_UPGRADE_LEVEL
+    if not 0 <= upgrade_level <= max_level:
+        kind = "somber" if upgrade_type == "somber" else "regular"
+        raise ValueError(f"upgrade_level must be 0..{max_level} for {kind} weapons")
     wanted = normalize_affinity(affinity) if affinity else "Standard"
+    if upgrade_type == "somber" and wanted != "Standard":
+        raise ValueError(
+            f"Somber weapons can't take an affinity, so there are no {wanted} somber weapons. "
+            "Use 'Standard'."
+        )
     root = Path(directory) if directory else data_dir()
 
     typical = typical_stats(focus_stat, root)
@@ -134,8 +155,11 @@ def rank_weapons(
         if not rates:
             continue
         top_level = len(rates) - 1
-        if top_level == MAX_UPGRADE_LEVEL:
-            level = upgrade_level
+        kind = upgrade_type_of(top_level)
+        if not wanted_upgrade_type(kind, upgrade_type):
+            continue
+        if kind == "regular" or upgrade_type == "somber":
+            level = min(upgrade_level, top_level)
         else:
             level = min(somber_level(upgrade_level), top_level)
         if _main_stat(tables, wid, rates, level) != focus_stat:
@@ -149,6 +173,7 @@ def rank_weapons(
                 weapon=name,
                 affinity=wanted,
                 upgrade_level=level,
+                upgrade_type=kind,
                 attack_rating=ar.total,
                 starting_classes=owners.get(name, []),
             )
@@ -158,15 +183,25 @@ def rank_weapons(
     return WeaponRanking(
         focus_stat=focus_stat,
         affinity=wanted,
+        upgrade_type=upgrade_type,
         two_handed=two_handed,
         stats=full,
         assumed_stats=assumed,
         usable_weapons=len(ranked),
         top=ranked[:limit],
         top_starting_weapons=[r for r in ranked if r.starting_classes][:limit],
-        note="Melee weapons only. Attack rating ignores attack speed, reach, movesets and "
-        "skills. Where a weapon is found isn't in this data, except starting class gear.",
+        note=_note(upgrade_type, wanted),
     )
+
+
+def _note(upgrade_type: str, affinity: str) -> str:
+    note = (
+        "Melee weapons only. Attack rating ignores attack speed, reach, movesets and "
+        "skills. Where a weapon is found isn't in this data, except starting class gear."
+    )
+    if upgrade_type == "both" and affinity != "Standard":
+        note += " Somber weapons can't take an affinity, so none are in this list."
+    return note
 
 
 def clear_cache() -> None:
