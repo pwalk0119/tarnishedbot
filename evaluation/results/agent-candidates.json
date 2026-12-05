@@ -1,0 +1,872 @@
+{
+  "started": "2026-12-04 16:58",
+  "model": "claude-haiku-5-5",
+  "commit": "14f0744",
+  "attempts": [
+    {
+      "id": "agent-samurai-plan",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 8.455312500009313,
+      "reply": "Uchigatana at +0 with your starting stats: 133 AR.\n\n- Physical: 115 + 18 = 133\n- Total: 133 AR\n\nWith 20 Dex (5 more points, weapon still +0): 138 AR. If you meant a +5 weapon instead, say so and I'll run that.",
+      "tool_calls": [
+        {
+          "name": "get_starting_options",
+          "input": {
+            "class_name": "Samurai"
+          },
+          "is_error": false,
+          "result": "{\"classes\": [{\"name\": \"Samurai\", \"level\": 9, \"stats\": {\"vigor\": 12, \"mind\": 11, \"endurance\": 13, \"strength\": 12, \"dexterity\": 15, \"intelligence\": 9, \"faith\": 8, \"arcane\": 8}, \"weapons\": [\"Uchigatana\", \"Longbow\", \"Red Thorn Roundshield\"], \"armor\": [\"Land of Reeds Helm\", \"Land of Reeds Armor (Altered)\", \"Land of Reeds Gauntlets\", \"Land of Reeds Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Arrow\", \"count\": 20}, {\"name\": \"Fire Arrow\", \"count\": 10}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}], \"keepsakes\": [{\"name\": \"None\", \"items\": [], \"effect\": \"No keepsake.\"}, {\"name\": \"Crimson Amber Medallion\", \"items\": [{\"name\": \"Crimson Amber Medallion\", \"count\": 1}], \"effect\": \"Talisman that raises maximum HP by 6%.\"}, {\"name\": \"Lands Between Rune\", \"items\": [{\"name\": \"Lands Between Rune\", \"count\": 1}], \"effect\": \"Consumable that gives 3,000 runes when used.\"}, {\"name\": \"Golden Seed\", \"items\": [{\"name\": \"Golden Seed\", \"count\": 1}], \"effect\": \"Adds one use to your Flask of Crimson/Cerulean Tears, at a site of grace.\"}, {\"name\": \"Fanged Imp Ashes\", \"items\": [{\"name\": \"Fanged Imp Ashes\", \"count\": 1}], \"effect\": \"Spirit Ashes that summon Fanged Imp spirits to fight beside you.\"}, {\"name\": \"Cracked Pot\", \"items\": [{\"name\": \"Cracked Pot\", \"count\": 3}], \"effect\": \"Empty pots used to craft throwing pots.\"}, {\"name\": \"Stonesword Key\", \"items\": [{\"name\": \"Stonesword Key\", \"count\": 2}], \"effect\": \"Breaks an imp statue seal, opening sealed doors and areas.\"}, {\"name\": \"Bewitching Branch\", \"items\": [{\"name\": \"Bewitching Branch\", \"count\": 5}], \"effect\": \"Charms an enemy so it fights for you for a short time.\"}, {\"name\": \"Boiled Prawn\", \"items\": [{\"name\": \"Boiled Prawn\", \"count\": 5}], \"effect\": \"Food that raises physical damage negation for 60 seconds.\"}, {\"name\": \"Shabriri's Woe\", \"items\": [{\"name\": \"Shabriri's Woe\", \"count\": 1}], \"effect\": \"Talisman that draws enemies' attention to you.\"}], \"note\": \"Only items given at character creation. Items every class gets later (flasks, the Tarnished's Wizened Finger) aren't listed. Keepsake effects are short hand-written summaries, not the game's own text.\"}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 15,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 115 + 18 = 133\", \"Total: 133 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 15, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 115, \"bonus\": 18, \"total\": 133, \"base_exact\": 115.0, \"bonus_exact\": 18.664738410792467, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 133, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 20,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 115 + 23 = 138\", \"Total: 138 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 20, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 115, \"bonus\": 23, \"total\": 138, \"base_exact\": 115.0, \"bonus_exact\": 23.74957564709913, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 138, \"spell_scaling\": {}, \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "id": "agent-samurai-plan",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 9.282731499988586,
+      "reply": "Starting Uchigatana at +0, one-handed, 12 Str / 15 Dex: 133 AR.\n\n- Physical: 115 + 18 = 133\n- Total: 133 AR\n\nAt +5 with 20 Dex (5 more points), it's 182 AR.\n\n- Physical: 148 + 33 = 182 (rounded down separately)\n- Total: 182 AR\n\nThe Uchigatana's Dex requirement is 15, so you already meet it. The +5 number is the Dex bump plus the upgrade together.",
+      "tool_calls": [
+        {
+          "name": "get_starting_options",
+          "input": {
+            "class_name": "Samurai"
+          },
+          "is_error": false,
+          "result": "{\"classes\": [{\"name\": \"Samurai\", \"level\": 9, \"stats\": {\"vigor\": 12, \"mind\": 11, \"endurance\": 13, \"strength\": 12, \"dexterity\": 15, \"intelligence\": 9, \"faith\": 8, \"arcane\": 8}, \"weapons\": [\"Uchigatana\", \"Longbow\", \"Red Thorn Roundshield\"], \"armor\": [\"Land of Reeds Helm\", \"Land of Reeds Armor (Altered)\", \"Land of Reeds Gauntlets\", \"Land of Reeds Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Arrow\", \"count\": 20}, {\"name\": \"Fire Arrow\", \"count\": 10}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}], \"keepsakes\": [{\"name\": \"None\", \"items\": [], \"effect\": \"No keepsake.\"}, {\"name\": \"Crimson Amber Medallion\", \"items\": [{\"name\": \"Crimson Amber Medallion\", \"count\": 1}], \"effect\": \"Talisman that raises maximum HP by 6%.\"}, {\"name\": \"Lands Between Rune\", \"items\": [{\"name\": \"Lands Between Rune\", \"count\": 1}], \"effect\": \"Consumable that gives 3,000 runes when used.\"}, {\"name\": \"Golden Seed\", \"items\": [{\"name\": \"Golden Seed\", \"count\": 1}], \"effect\": \"Adds one use to your Flask of Crimson/Cerulean Tears, at a site of grace.\"}, {\"name\": \"Fanged Imp Ashes\", \"items\": [{\"name\": \"Fanged Imp Ashes\", \"count\": 1}], \"effect\": \"Spirit Ashes that summon Fanged Imp spirits to fight beside you.\"}, {\"name\": \"Cracked Pot\", \"items\": [{\"name\": \"Cracked Pot\", \"count\": 3}], \"effect\": \"Empty pots used to craft throwing pots.\"}, {\"name\": \"Stonesword Key\", \"items\": [{\"name\": \"Stonesword Key\", \"count\": 2}], \"effect\": \"Breaks an imp statue seal, opening sealed doors and areas.\"}, {\"name\": \"Bewitching Branch\", \"items\": [{\"name\": \"Bewitching Branch\", \"count\": 5}], \"effect\": \"Charms an enemy so it fights for you for a short time.\"}, {\"name\": \"Boiled Prawn\", \"items\": [{\"name\": \"Boiled Prawn\", \"count\": 5}], \"effect\": \"Food that raises physical damage negation for 60 seconds.\"}, {\"name\": \"Shabriri's Woe\", \"items\": [{\"name\": \"Shabriri's Woe\", \"count\": 1}], \"effect\": \"Talisman that draws enemies' attention to you.\"}], \"note\": \"Only items given at character creation. Items every class gets later (flasks, the Tarnished's Wizened Finger) aren't listed. Keepsake effects are short hand-written summaries, not the game's own text.\"}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 15,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 115 + 18 = 133\", \"Total: 133 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 15, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 115, \"bonus\": 18, \"total\": 133, \"base_exact\": 115.0, \"bonus_exact\": 18.664738410792467, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 133, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 5,
+            "strength": 12,
+            "dexterity": 20,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 148 + 33 = 182 (rounded down separately)\", \"Total: 182 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 5, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 20, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 148, \"bonus\": 33, \"total\": 182, \"base_exact\": 148.35, \"bonus_exact\": 33.700647843233675, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 182, \"spell_scaling\": {}, \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "id": "agent-samurai-plan",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 7.196261800010689,
+      "reply": "Starting Uchigatana at +0 with your Samurai stats: **133 AR**.\n\n- Physical: 115 + 18 = 133\n- Total: 133 AR\n\nAt +5 with 20 Dex (5 more than your 15): 182 AR.\n\n- Physical: 148 + 33 = 182 (rounded down separately)\n- Total: 182 AR\n\nYour Dex is already above the Uchigatana's requirement of 15, so nothing is penalized either way.",
+      "tool_calls": [
+        {
+          "name": "get_starting_options",
+          "input": {
+            "class_name": "Samurai"
+          },
+          "is_error": false,
+          "result": "{\"classes\": [{\"name\": \"Samurai\", \"level\": 9, \"stats\": {\"vigor\": 12, \"mind\": 11, \"endurance\": 13, \"strength\": 12, \"dexterity\": 15, \"intelligence\": 9, \"faith\": 8, \"arcane\": 8}, \"weapons\": [\"Uchigatana\", \"Longbow\", \"Red Thorn Roundshield\"], \"armor\": [\"Land of Reeds Helm\", \"Land of Reeds Armor (Altered)\", \"Land of Reeds Gauntlets\", \"Land of Reeds Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Arrow\", \"count\": 20}, {\"name\": \"Fire Arrow\", \"count\": 10}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}], \"keepsakes\": [{\"name\": \"None\", \"items\": [], \"effect\": \"No keepsake.\"}, {\"name\": \"Crimson Amber Medallion\", \"items\": [{\"name\": \"Crimson Amber Medallion\", \"count\": 1}], \"effect\": \"Talisman that raises maximum HP by 6%.\"}, {\"name\": \"Lands Between Rune\", \"items\": [{\"name\": \"Lands Between Rune\", \"count\": 1}], \"effect\": \"Consumable that gives 3,000 runes when used.\"}, {\"name\": \"Golden Seed\", \"items\": [{\"name\": \"Golden Seed\", \"count\": 1}], \"effect\": \"Adds one use to your Flask of Crimson/Cerulean Tears, at a site of grace.\"}, {\"name\": \"Fanged Imp Ashes\", \"items\": [{\"name\": \"Fanged Imp Ashes\", \"count\": 1}], \"effect\": \"Spirit Ashes that summon Fanged Imp spirits to fight beside you.\"}, {\"name\": \"Cracked Pot\", \"items\": [{\"name\": \"Cracked Pot\", \"count\": 3}], \"effect\": \"Empty pots used to craft throwing pots.\"}, {\"name\": \"Stonesword Key\", \"items\": [{\"name\": \"Stonesword Key\", \"count\": 2}], \"effect\": \"Breaks an imp statue seal, opening sealed doors and areas.\"}, {\"name\": \"Bewitching Branch\", \"items\": [{\"name\": \"Bewitching Branch\", \"count\": 5}], \"effect\": \"Charms an enemy so it fights for you for a short time.\"}, {\"name\": \"Boiled Prawn\", \"items\": [{\"name\": \"Boiled Prawn\", \"count\": 5}], \"effect\": \"Food that raises physical damage negation for 60 seconds.\"}, {\"name\": \"Shabriri's Woe\", \"items\": [{\"name\": \"Shabriri's Woe\", \"count\": 1}], \"effect\": \"Talisman that draws enemies' attention to you.\"}], \"note\": \"Only items given at character creation. Items every class gets later (flasks, the Tarnished's Wizened Finger) aren't listed. Keepsake effects are short hand-written summaries, not the game's own text.\"}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 15,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 115 + 18 = 133\", \"Total: 133 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 15, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 115, \"bonus\": 18, \"total\": 133, \"base_exact\": 115.0, \"bonus_exact\": 18.664738410792467, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 133, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 5,
+            "strength": 12,
+            "dexterity": 20,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 148 + 33 = 182 (rounded down separately)\", \"Total: 182 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 5, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 20, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 148, \"bonus\": 33, \"total\": 182, \"base_exact\": 148.35, \"bonus_exact\": 33.700647843233675, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 182, \"spell_scaling\": {}, \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "id": "agent-claymore-vs-lordsworn",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 7.537860700045712,
+      "reply": "Claymore +5 one-handed at 18 Str, 13 Dex: 212 AR. Lordsworn's Greatsword +5 is 207 AR under the same setup.\n\nClaymore:\n- Physical: 178 + 34 = 212\n- Total: 212 AR\n- Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\n\nLordsworn's Greatsword:\n- Physical: 175 + 32 = 207\n- Total: 207 AR\n- Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\n\nNeither weapon breaks the Tree Sentinel's stance in fewer charged R2s. Both need 3 charged R2s (33.0 stance damage each one-handed, 36.3 two-handed) against its 80 stance. The Claymore's 5 extra AR is the only difference.\n\n- You didn't say whether you're two-handing, so I ran both one-handed. Two-handing adds to the AR, and the Claymore still leads.\n- No buffs were applied.",
+      "tool_calls": [
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Claymore",
+            "affinity": "Standard",
+            "upgrade_level": 5,
+            "strength": 18,
+            "dexterity": 13,
+            "intelligence": null,
+            "faith": null,
+            "arcane": null,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 178 + 34 = 212\", \"Total: 212 AR\", \"Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\"], \"weapon_id\": 3180000, \"weapon_name\": \"Claymore\", \"affinity\": \"Standard\", \"upgrade_level\": 5, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {\"int\": 10, \"fai\": 10, \"arc\": 10}, \"effective_stats\": {\"str\": 18, \"dex\": 13, \"int\": 10, \"fai\": 10, \"arc\": 10}, \"requirements\": {\"str\": 16, \"dex\": 13, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 178, \"bonus\": 34, \"total\": 212, \"base_exact\": 178.02, \"bonus_exact\": 34.9468990149982, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 212, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Lordsworn's Greatsword",
+            "affinity": "Standard",
+            "upgrade_level": 5,
+            "strength": 18,
+            "dexterity": 13,
+            "intelligence": null,
+            "faith": null,
+            "arcane": null,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 175 + 32 = 207\", \"Total: 207 AR\", \"Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\"], \"weapon_id\": 3030000, \"weapon_name\": \"Lordsworn's Greatsword\", \"affinity\": \"Standard\", \"upgrade_level\": 5, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {\"int\": 10, \"fai\": 10, \"arc\": 10}, \"effective_stats\": {\"str\": 18, \"dex\": 13, \"int\": 10, \"fai\": 10, \"arc\": 10}, \"requirements\": {\"str\": 16, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 175, \"bonus\": 32, \"total\": 207, \"base_exact\": 175.44, \"bonus_exact\": 32.49859300159227, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 207, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_stance_damage",
+          "input": {
+            "weapon": "Claymore",
+            "affinity": "Standard",
+            "enemy": "Tree Sentinel"
+          },
+          "is_error": false,
+          "result": "{\"weapon\":\"Claymore\",\"affinity\":\"Standard\",\"base_stance_damage\":5.5,\"one_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 2\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 3\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 4\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Running R2\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Rolling R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Backstep R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R2\",\"stance_damage\":22.0,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}}],\"two_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 3\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 4\",\"stance_damage\":14.3,\"hits_to_break\":{\"80\":6}},{\"attack\":\"R2\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Running R2\",\"stance_damage\":12.1,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Rolling R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Backstep R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R2\",\"stance_damage\":24.2,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}}],\"enemy\":[{\"name\":\"Tree Sentinel (Limgrave)\",\"stance\":80,\"area_scaling\":[\"Stormveil Castle\"]}],\"notes\":[\"Stance damage doesn't depend on upgrade level or stats.\",\"Not included: extra stance damage from counter hits (hitting an enemy mid-attack), buffs, Ashes of War, and the enemy's stance recovering between hits.\"]}"
+        },
+        {
+          "name": "calculate_stance_damage",
+          "input": {
+            "weapon": "Lordsworn's Greatsword",
+            "affinity": "Standard",
+            "enemy": "Tree Sentinel"
+          },
+          "is_error": false,
+          "result": "{\"weapon\":\"Lordsworn's Greatsword\",\"affinity\":\"Standard\",\"base_stance_damage\":5.5,\"one_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 2\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 3\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 4\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Running R2\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Rolling R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Backstep R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R2\",\"stance_damage\":22.0,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}}],\"two_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 3\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 4\",\"stance_damage\":14.3,\"hits_to_break\":{\"80\":6}},{\"attack\":\"R2\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Running R2\",\"stance_damage\":12.1,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Rolling R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Backstep R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R2\",\"stance_damage\":24.2,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}}],\"enemy\":[{\"name\":\"Tree Sentinel (Limgrave)\",\"stance\":80,\"area_scaling\":[\"Stormveil Castle\"]}],\"notes\":[\"Stance damage doesn't depend on upgrade level or stats.\",\"Not included: extra stance damage from counter hits (hitting an enemy mid-attack), buffs, Ashes of War, and the enemy's stance recovering between hits.\"]}"
+        }
+      ]
+    },
+    {
+      "id": "agent-claymore-vs-lordsworn",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 7.468953899922781,
+      "reply": "Claymore +5 has more AR at 18 Str, 13 Dex: 212 AR, against 207 for the Lordsworn's Greatsword +5.\n\n- Claymore: Physical: 178 + 34 = 212. Total: 212 AR.\n- Lordsworn's Greatsword: Physical: 175 + 32 = 207. Total: 207 AR.\n- Both assume 10 Int, Fai, Arc, which have no effect on either weapon's AR.\n\nBoth weapons meet their requirements, so there's no penalty.\n\nNeither one is faster on stance. The Tree Sentinel has 80 stance, and each weapon's charged R2 does 33 stance damage, so it takes 3 charged R2s to break it. That's the same for both, one-handed or two-handed. Two charged R2s leave it at 14 stance, so you need the third.",
+      "tool_calls": [
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Claymore",
+            "affinity": "Standard",
+            "upgrade_level": 5,
+            "strength": 18,
+            "dexterity": 13,
+            "intelligence": null,
+            "faith": null,
+            "arcane": null,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 178 + 34 = 212\", \"Total: 212 AR\", \"Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\"], \"weapon_id\": 3180000, \"weapon_name\": \"Claymore\", \"affinity\": \"Standard\", \"upgrade_level\": 5, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {\"int\": 10, \"fai\": 10, \"arc\": 10}, \"effective_stats\": {\"str\": 18, \"dex\": 13, \"int\": 10, \"fai\": 10, \"arc\": 10}, \"requirements\": {\"str\": 16, \"dex\": 13, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 178, \"bonus\": 34, \"total\": 212, \"base_exact\": 178.02, \"bonus_exact\": 34.9468990149982, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 212, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Lordsworn's Greatsword",
+            "affinity": "Standard",
+            "upgrade_level": 5,
+            "strength": 18,
+            "dexterity": 13,
+            "intelligence": null,
+            "faith": null,
+            "arcane": null,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 175 + 32 = 207\", \"Total: 207 AR\", \"Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\"], \"weapon_id\": 3030000, \"weapon_name\": \"Lordsworn's Greatsword\", \"affinity\": \"Standard\", \"upgrade_level\": 5, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {\"int\": 10, \"fai\": 10, \"arc\": 10}, \"effective_stats\": {\"str\": 18, \"dex\": 13, \"int\": 10, \"fai\": 10, \"arc\": 10}, \"requirements\": {\"str\": 16, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 175, \"bonus\": 32, \"total\": 207, \"base_exact\": 175.44, \"bonus_exact\": 32.49859300159227, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 207, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_stance_damage",
+          "input": {
+            "weapon": "Claymore",
+            "affinity": "Standard",
+            "enemy": "Tree Sentinel"
+          },
+          "is_error": false,
+          "result": "{\"weapon\":\"Claymore\",\"affinity\":\"Standard\",\"base_stance_damage\":5.5,\"one_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 2\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 3\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 4\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Running R2\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Rolling R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Backstep R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R2\",\"stance_damage\":22.0,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}}],\"two_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 3\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 4\",\"stance_damage\":14.3,\"hits_to_break\":{\"80\":6}},{\"attack\":\"R2\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Running R2\",\"stance_damage\":12.1,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Rolling R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Backstep R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R2\",\"stance_damage\":24.2,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}}],\"enemy\":[{\"name\":\"Tree Sentinel (Limgrave)\",\"stance\":80,\"area_scaling\":[\"Stormveil Castle\"]}],\"notes\":[\"Stance damage doesn't depend on upgrade level or stats.\",\"Not included: extra stance damage from counter hits (hitting an enemy mid-attack), buffs, Ashes of War, and the enemy's stance recovering between hits.\"]}"
+        },
+        {
+          "name": "calculate_stance_damage",
+          "input": {
+            "weapon": "Lordsworn's Greatsword",
+            "affinity": "Standard",
+            "enemy": "Tree Sentinel"
+          },
+          "is_error": false,
+          "result": "{\"weapon\":\"Lordsworn's Greatsword\",\"affinity\":\"Standard\",\"base_stance_damage\":5.5,\"one_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 2\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 3\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 4\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Running R2\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Rolling R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Backstep R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R2\",\"stance_damage\":22.0,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}}],\"two_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 3\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 4\",\"stance_damage\":14.3,\"hits_to_break\":{\"80\":6}},{\"attack\":\"R2\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Running R2\",\"stance_damage\":12.1,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Rolling R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Backstep R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R2\",\"stance_damage\":24.2,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}}],\"enemy\":[{\"name\":\"Tree Sentinel (Limgrave)\",\"stance\":80,\"area_scaling\":[\"Stormveil Castle\"]}],\"notes\":[\"Stance damage doesn't depend on upgrade level or stats.\",\"Not included: extra stance damage from counter hits (hitting an enemy mid-attack), buffs, Ashes of War, and the enemy's stance recovering between hits.\"]}"
+        }
+      ]
+    },
+    {
+      "id": "agent-claymore-vs-lordsworn",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 7.948538199998438,
+      "reply": "Claymore +5 has more AR, 212 to 207. Both break the Tree Sentinel in 3 charged R2s, so it's a tie there.\n\n**Claymore +5, one-handed, Standard:**\n- Physical: 178 + 34 = 212\n- Total: 212 AR\n- Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\n\n**Lordsworn's Greatsword +5, one-handed, Standard:**\n- Physical: 175 + 32 = 207\n- Total: 207 AR\n- Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\n\nBoth requirements are met at 18 Str and 13 Dex, so there are no penalties.\n\nStance: the Tree Sentinel (Limgrave) has 80 stance. Each charged R2 does 33 stance damage with either weapon, so it takes 3 to break. Counter hits and buffs would add more, and I didn't include them.",
+      "tool_calls": [
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Claymore",
+            "affinity": "Standard",
+            "upgrade_level": 5,
+            "strength": 18,
+            "dexterity": 13,
+            "intelligence": null,
+            "faith": null,
+            "arcane": null,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 178 + 34 = 212\", \"Total: 212 AR\", \"Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\"], \"weapon_id\": 3180000, \"weapon_name\": \"Claymore\", \"affinity\": \"Standard\", \"upgrade_level\": 5, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {\"int\": 10, \"fai\": 10, \"arc\": 10}, \"effective_stats\": {\"str\": 18, \"dex\": 13, \"int\": 10, \"fai\": 10, \"arc\": 10}, \"requirements\": {\"str\": 16, \"dex\": 13, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 178, \"bonus\": 34, \"total\": 212, \"base_exact\": 178.02, \"bonus_exact\": 34.9468990149982, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 212, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Lordsworn's Greatsword",
+            "affinity": "Standard",
+            "upgrade_level": 5,
+            "strength": 18,
+            "dexterity": 13,
+            "intelligence": null,
+            "faith": null,
+            "arcane": null,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 175 + 32 = 207\", \"Total: 207 AR\", \"Assumed 10 Int, Fai, Arc: no effect on this weapon's AR.\"], \"weapon_id\": 3030000, \"weapon_name\": \"Lordsworn's Greatsword\", \"affinity\": \"Standard\", \"upgrade_level\": 5, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {\"int\": 10, \"fai\": 10, \"arc\": 10}, \"effective_stats\": {\"str\": 18, \"dex\": 13, \"int\": 10, \"fai\": 10, \"arc\": 10}, \"requirements\": {\"str\": 16, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 175, \"bonus\": 32, \"total\": 207, \"base_exact\": 175.44, \"bonus_exact\": 32.49859300159227, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 207, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_stance_damage",
+          "input": {
+            "weapon": "Claymore",
+            "affinity": "Standard",
+            "enemy": "Tree Sentinel"
+          },
+          "is_error": false,
+          "result": "{\"weapon\":\"Claymore\",\"affinity\":\"Standard\",\"base_stance_damage\":5.5,\"one_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 2\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 3\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 4\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Running R2\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Rolling R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Backstep R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R2\",\"stance_damage\":22.0,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}}],\"two_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 3\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 4\",\"stance_damage\":14.3,\"hits_to_break\":{\"80\":6}},{\"attack\":\"R2\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Running R2\",\"stance_damage\":12.1,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Rolling R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Backstep R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R2\",\"stance_damage\":24.2,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}}],\"enemy\":[{\"name\":\"Tree Sentinel (Limgrave)\",\"stance\":80,\"area_scaling\":[\"Stormveil Castle\"]}],\"notes\":[\"Stance damage doesn't depend on upgrade level or stats.\",\"Not included: extra stance damage from counter hits (hitting an enemy mid-attack), buffs, Ashes of War, and the enemy's stance recovering between hits.\"]}"
+        },
+        {
+          "name": "calculate_stance_damage",
+          "input": {
+            "weapon": "Lordsworn's Greatsword",
+            "affinity": "Standard",
+            "enemy": "Tree Sentinel"
+          },
+          "is_error": false,
+          "result": "{\"weapon\":\"Lordsworn's Greatsword\",\"affinity\":\"Standard\",\"base_stance_damage\":5.5,\"one_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 2\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 3\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R1 4\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"R2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Running R2\",\"stance_damage\":11.0,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Rolling R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Backstep R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R1\",\"stance_damage\":10.2,\"hits_to_break\":{\"80\":8}},{\"attack\":\"Jumping R2\",\"stance_damage\":22.0,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":33.0,\"hits_to_break\":{\"80\":3}}],\"two_handed\":[{\"attack\":\"R1 1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 2\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 3\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"R1 4\",\"stance_damage\":14.3,\"hits_to_break\":{\"80\":6}},{\"attack\":\"R2\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"R2 follow-up\",\"stance_damage\":14.5,\"hits_to_break\":{\"80\":6}},{\"attack\":\"Charged R2 follow-up\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}},{\"attack\":\"Running R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Running R2\",\"stance_damage\":12.1,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Rolling R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Backstep R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R1\",\"stance_damage\":13.2,\"hits_to_break\":{\"80\":7}},{\"attack\":\"Jumping R2\",\"stance_damage\":24.2,\"hits_to_break\":{\"80\":4}},{\"attack\":\"Guard counter\",\"stance_damage\":36.3,\"hits_to_break\":{\"80\":3}}],\"enemy\":[{\"name\":\"Tree Sentinel (Limgrave)\",\"stance\":80,\"area_scaling\":[\"Stormveil Castle\"]}],\"notes\":[\"Stance damage doesn't depend on upgrade level or stats.\",\"Not included: extra stance damage from counter hits (hitting an enemy mid-attack), buffs, Ashes of War, and the enemy's stance recovering between hits.\"]}"
+        }
+      ]
+    },
+    {
+      "id": "agent-best-dex-class",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 15.53128829994239,
+      "reply": "The Samurai's Uchigatana is the strongest Dex starter among the melee weapons I checked: 133 AR at +0, Standard, with the class's own stats (12 Str, 15 Dex, 9 Int, 8 Fai, 8 Arc).\n\n- Physical: 115 + 18 = 133\n- Total: 133 AR\n\nThe other melee starters came in lower: Broadsword (Confessor) 130, Longsword (Vagabond) 125, Estoc (Prisoner) 120, Scimitar (Warrior) 122, Short Sword (Astrologer) 112, Great Knife (Bandit) 85. The Bandit and Samurai bows weren't checked, since they aren't melee.",
+      "tool_calls": [
+        {
+          "name": "get_starting_options",
+          "input": {
+            "class_name": "all"
+          },
+          "is_error": false,
+          "result": "{\"classes\": [{\"name\": \"Vagabond\", \"level\": 9, \"stats\": {\"vigor\": 15, \"mind\": 10, \"endurance\": 11, \"strength\": 14, \"dexterity\": 13, \"intelligence\": 9, \"faith\": 9, \"arcane\": 7}, \"weapons\": [\"Longsword\", \"Halberd\", \"Heater Shield\"], \"armor\": [\"Vagabond Knight Helm\", \"Vagabond Knight Armor\", \"Vagabond Knight Gauntlets\", \"Vagabond Knight Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Warrior\", \"level\": 8, \"stats\": {\"vigor\": 11, \"mind\": 12, \"endurance\": 11, \"strength\": 10, \"dexterity\": 16, \"intelligence\": 10, \"faith\": 8, \"arcane\": 9}, \"weapons\": [\"Scimitar\", \"Scimitar\", \"Riveted Wooden Shield\"], \"armor\": [\"Blue Cloth Cowl\", \"Blue Cloth Vest\", \"Warrior Gauntlets\", \"Warrior Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Hero\", \"level\": 7, \"stats\": {\"vigor\": 14, \"mind\": 9, \"endurance\": 12, \"strength\": 16, \"dexterity\": 9, \"intelligence\": 7, \"faith\": 8, \"arcane\": 11}, \"weapons\": [\"Battle Axe\", \"Large Leather Shield\"], \"armor\": [\"Champion Headband\", \"Champion Pauldron\", \"Champion Bracers\", \"Champion Gaiters\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Bandit\", \"level\": 5, \"stats\": {\"vigor\": 10, \"mind\": 11, \"endurance\": 10, \"strength\": 9, \"dexterity\": 13, \"intelligence\": 9, \"faith\": 8, \"arcane\": 14}, \"weapons\": [\"Great Knife\", \"Buckler\", \"Shortbow\"], \"armor\": [\"Bandit Mask\", \"Bandit Garb\", \"Bandit Manchettes\", \"Bandit Boots\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Bone Arrow (Fletched)\", \"count\": 30}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Astrologer\", \"level\": 6, \"stats\": {\"vigor\": 9, \"mind\": 15, \"endurance\": 9, \"strength\": 8, \"dexterity\": 12, \"intelligence\": 16, \"faith\": 7, \"arcane\": 9}, \"weapons\": [\"Astrologer's Staff\", \"Short Sword\", \"Scripture Wooden Shield\"], \"armor\": [\"Astrologer Hood\", \"Astrologer Robe\", \"Astrologer Gloves\", \"Astrologer Trousers\"], \"talismans\": [], \"spells\": [\"Glintstone Pebble\", \"Glintstone Arc\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Prophet\", \"level\": 7, \"stats\": {\"vigor\": 10, \"mind\": 14, \"endurance\": 8, \"strength\": 11, \"dexterity\": 10, \"intelligence\": 7, \"faith\": 16, \"arcane\": 10}, \"weapons\": [\"Short Spear\", \"Finger Seal\", \"Rickety Shield\"], \"armor\": [\"Prophet Blindfold\", \"Prophet Robe\", \"Prophet Trousers\"], \"talismans\": [], \"spells\": [\"Heal\", \"Catch Flame\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Confessor\", \"level\": 10, \"stats\": {\"vigor\": 10, \"mind\": 13, \"endurance\": 10, \"strength\": 12, \"dexterity\": 12, \"intelligence\": 9, \"faith\": 14, \"arcane\": 9}, \"weapons\": [\"Broadsword\", \"Blue Crest Heater Shield\", \"Finger Seal\"], \"armor\": [\"Confessor Hood\", \"Confessor Armor\", \"Confessor Gloves\", \"Confessor Boots\"], \"talismans\": [], \"spells\": [\"Urgent Heal\", \"Assassin's Approach\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Samurai\", \"level\": 9, \"stats\": {\"vigor\": 12, \"mind\": 11, \"endurance\": 13, \"strength\": 12, \"dexterity\": 15, \"intelligence\": 9, \"faith\": 8, \"arcane\": 8}, \"weapons\": [\"Uchigatana\", \"Longbow\", \"Red Thorn Roundshield\"], \"armor\": [\"Land of Reeds Helm\", \"Land of Reeds Armor (Altered)\", \"Land of Reeds Gauntlets\", \"Land of Reeds Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Arrow\", \"count\": 20}, {\"name\": \"Fire Arrow\", \"count\": 10}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Prisoner\", \"level\": 9, \"stats\": {\"vigor\": 11, \"mind\": 12, \"endurance\": 11, \"strength\": 11, \"dexterity\": 14, \"intelligence\": 14, \"faith\": 6, \"arcane\": 9}, \"weapons\": [\"Estoc\", \"Glintstone Staff\", \"Rift Shield\"], \"armor\": [\"Prisoner Iron Mask\", \"Prisoner Clothing\", \"Prisoner Trousers\"], \"talismans\": [], \"spells\": [\"Magic Glintblade\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Wretch\", \"level\": 1, \"stats\": {\"vigor\": 10, \"mind\": 10, \"endurance\": 10, \"strength\": 10, \"dexterity\": 10, \"intelligence\": 10, \"faith\": 10, \"arcane\": 10}, \"weapons\": [\"Club\"], \"armor\": [], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}], \"keepsakes\": [{\"name\": \"None\", \"items\": [], \"effect\": \"No keepsake.\"}, {\"name\": \"Crimson Amber Medallion\", \"items\": [{\"name\": \"Crimson Amber Medallion\", \"count\": 1}], \"effect\": \"Talisman that raises maximum HP by 6%.\"}, {\"name\": \"Lands Between Rune\", \"items\": [{\"name\": \"Lands Between Rune\", \"count\": 1}], \"effect\": \"Consumable that gives 3,000 runes when used.\"}, {\"name\": \"Golden Seed\", \"items\": [{\"name\": \"Golden Seed\", \"count\": 1}], \"effect\": \"Adds one use to your Flask of Crimson/Cerulean Tears, at a site of grace.\"}, {\"name\": \"Fanged Imp Ashes\", \"items\": [{\"name\": \"Fanged Imp Ashes\", \"count\": 1}], \"effect\": \"Spirit Ashes that summon Fanged Imp spirits to fight beside you.\"}, {\"name\": \"Cracked Pot\", \"items\": [{\"name\": \"Cracked Pot\", \"count\": 3}], \"effect\": \"Empty pots used to craft throwing pots.\"}, {\"name\": \"Stonesword Key\", \"items\": [{\"name\": \"Stonesword Key\", \"count\": 2}], \"effect\": \"Breaks an imp statue seal, opening sealed doors and areas.\"}, {\"name\": \"Bewitching Branch\", \"items\": [{\"name\": \"Bewitching Branch\", \"count\": 5}], \"effect\": \"Charms an enemy so it fights for you for a short time.\"}, {\"name\": \"Boiled Prawn\", \"items\": [{\"name\": \"Boiled Prawn\", \"count\": 5}], \"effect\": \"Food that raises physical damage negation for 60 seconds.\"}, {\"name\": \"Shabriri's Woe\", \"items\": [{\"name\": \"Shabriri's Woe\", \"count\": 1}], \"effect\": \"Talisman that draws enemies' attention to you.\"}], \"note\": \"Only items given at character creation. Items every class gets later (flasks, the Tarnished's Wizened Finger) aren't listed. Keepsake effects are short hand-written summaries, not the game's own text.\"}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Scimitar",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 10,
+            "dexterity": 16,
+            "intelligence": 10,
+            "faith": 8,
+            "arcane": 9,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 106 + 16 = 122\", \"Total: 122 AR\"], \"weapon_id\": 7140000, \"weapon_name\": \"Scimitar\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 10, \"dex\": 16, \"int\": 10, \"fai\": 8, \"arc\": 9}, \"requirements\": {\"str\": 7, \"dex\": 13, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 106, \"bonus\": 16, \"total\": 122, \"base_exact\": 106.0, \"bonus_exact\": 16.086882036974227, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 122, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 15,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 115 + 18 = 133\", \"Total: 133 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 15, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 115, \"bonus\": 18, \"total\": 133, \"base_exact\": 115.0, \"bonus_exact\": 18.664738410792467, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 133, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Estoc",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 11,
+            "dexterity": 14,
+            "intelligence": 14,
+            "faith": 6,
+            "arcane": 9,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 107 + 13 = 120\", \"Total: 120 AR\"], \"weapon_id\": 5000000, \"weapon_name\": \"Estoc\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 11, \"dex\": 14, \"int\": 14, \"fai\": 6, \"arc\": 9}, \"requirements\": {\"str\": 11, \"dex\": 13, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 107, \"bonus\": 13, \"total\": 120, \"base_exact\": 107.0, \"bonus_exact\": 13.613504562404687, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 120, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Short Sword",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 8,
+            "dexterity": 12,
+            "intelligence": 16,
+            "faith": 7,
+            "arcane": 9,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 102 + 10 = 112\", \"Total: 112 AR\"], \"weapon_id\": 2010000, \"weapon_name\": \"Short Sword\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 8, \"dex\": 12, \"int\": 16, \"fai\": 7, \"arc\": 9}, \"requirements\": {\"str\": 8, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 102, \"bonus\": 10, \"total\": 112, \"base_exact\": 102.0, \"bonus_exact\": 10.51289629946038, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 112, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Great Knife",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 9,
+            "dexterity": 13,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 14,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 75 + 10 = 85\", \"Total: 85 AR\"], \"weapon_id\": 1090000, \"weapon_name\": \"Great Knife\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 9, \"dex\": 13, \"int\": 9, \"fai\": 8, \"arc\": 14}, \"requirements\": {\"str\": 6, \"dex\": 12, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 75, \"bonus\": 10, \"total\": 85, \"base_exact\": 75.0, \"bonus_exact\": 10.255186884599174, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 85, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Longsword",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 14,
+            "dexterity": 13,
+            "intelligence": 9,
+            "faith": 9,
+            "arcane": 7,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 110 + 15 = 125\", \"Total: 125 AR\"], \"weapon_id\": 2000000, \"weapon_name\": \"Longsword\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 14, \"dex\": 13, \"int\": 9, \"fai\": 9, \"arc\": 7}, \"requirements\": {\"str\": 10, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 110, \"bonus\": 15, \"total\": 125, \"base_exact\": 110.0, \"bonus_exact\": 15.940257583071334, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 125, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Broadsword",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 12,
+            "intelligence": 9,
+            "faith": 14,
+            "arcane": 9,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 117 + 13 = 130\", \"Total: 130 AR\"], \"weapon_id\": 2020000, \"weapon_name\": \"Broadsword\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 12, \"int\": 9, \"fai\": 14, \"arc\": 9}, \"requirements\": {\"str\": 10, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 117, \"bonus\": 13, \"total\": 130, \"base_exact\": 117.0, \"bonus_exact\": 13.358236007630198, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 130, \"spell_scaling\": {}, \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "id": "agent-best-dex-class",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 36.41166470001917,
+      "reply": "Samurai's Uchigatana is the strongest starting weapon for a Dex build: **133 AR** at +0, Standard affinity, one-handed, with the Samurai's starting stats (12 Str, 15 Dex, 9 Int, 8 Fai, 8 Arc).\n\n- Physical: 115 + 18 = 133\n- Total: 133 AR\n\nDex 15 meets its requirement, so nothing is penalized.\n\nThe next-best starting weapons, each with its own class's stats:\n- Confessor, Broadsword: 130\n- Warrior, Scimitar: 122\n- Prophet, Short Spear: 122\n- Prisoner, Estoc: 120\n- Astrologer, Short Sword: 112\n- Bandit, Great Knife: 85",
+      "tool_calls": [
+        {
+          "name": "get_starting_options",
+          "input": {
+            "class_name": "all"
+          },
+          "is_error": false,
+          "result": "{\"classes\": [{\"name\": \"Vagabond\", \"level\": 9, \"stats\": {\"vigor\": 15, \"mind\": 10, \"endurance\": 11, \"strength\": 14, \"dexterity\": 13, \"intelligence\": 9, \"faith\": 9, \"arcane\": 7}, \"weapons\": [\"Longsword\", \"Halberd\", \"Heater Shield\"], \"armor\": [\"Vagabond Knight Helm\", \"Vagabond Knight Armor\", \"Vagabond Knight Gauntlets\", \"Vagabond Knight Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Warrior\", \"level\": 8, \"stats\": {\"vigor\": 11, \"mind\": 12, \"endurance\": 11, \"strength\": 10, \"dexterity\": 16, \"intelligence\": 10, \"faith\": 8, \"arcane\": 9}, \"weapons\": [\"Scimitar\", \"Scimitar\", \"Riveted Wooden Shield\"], \"armor\": [\"Blue Cloth Cowl\", \"Blue Cloth Vest\", \"Warrior Gauntlets\", \"Warrior Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Hero\", \"level\": 7, \"stats\": {\"vigor\": 14, \"mind\": 9, \"endurance\": 12, \"strength\": 16, \"dexterity\": 9, \"intelligence\": 7, \"faith\": 8, \"arcane\": 11}, \"weapons\": [\"Battle Axe\", \"Large Leather Shield\"], \"armor\": [\"Champion Headband\", \"Champion Pauldron\", \"Champion Bracers\", \"Champion Gaiters\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Bandit\", \"level\": 5, \"stats\": {\"vigor\": 10, \"mind\": 11, \"endurance\": 10, \"strength\": 9, \"dexterity\": 13, \"intelligence\": 9, \"faith\": 8, \"arcane\": 14}, \"weapons\": [\"Great Knife\", \"Buckler\", \"Shortbow\"], \"armor\": [\"Bandit Mask\", \"Bandit Garb\", \"Bandit Manchettes\", \"Bandit Boots\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Bone Arrow (Fletched)\", \"count\": 30}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Astrologer\", \"level\": 6, \"stats\": {\"vigor\": 9, \"mind\": 15, \"endurance\": 9, \"strength\": 8, \"dexterity\": 12, \"intelligence\": 16, \"faith\": 7, \"arcane\": 9}, \"weapons\": [\"Astrologer's Staff\", \"Short Sword\", \"Scripture Wooden Shield\"], \"armor\": [\"Astrologer Hood\", \"Astrologer Robe\", \"Astrologer Gloves\", \"Astrologer Trousers\"], \"talismans\": [], \"spells\": [\"Glintstone Pebble\", \"Glintstone Arc\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Prophet\", \"level\": 7, \"stats\": {\"vigor\": 10, \"mind\": 14, \"endurance\": 8, \"strength\": 11, \"dexterity\": 10, \"intelligence\": 7, \"faith\": 16, \"arcane\": 10}, \"weapons\": [\"Short Spear\", \"Finger Seal\", \"Rickety Shield\"], \"armor\": [\"Prophet Blindfold\", \"Prophet Robe\", \"Prophet Trousers\"], \"talismans\": [], \"spells\": [\"Heal\", \"Catch Flame\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Confessor\", \"level\": 10, \"stats\": {\"vigor\": 10, \"mind\": 13, \"endurance\": 10, \"strength\": 12, \"dexterity\": 12, \"intelligence\": 9, \"faith\": 14, \"arcane\": 9}, \"weapons\": [\"Broadsword\", \"Blue Crest Heater Shield\", \"Finger Seal\"], \"armor\": [\"Confessor Hood\", \"Confessor Armor\", \"Confessor Gloves\", \"Confessor Boots\"], \"talismans\": [], \"spells\": [\"Urgent Heal\", \"Assassin's Approach\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Samurai\", \"level\": 9, \"stats\": {\"vigor\": 12, \"mind\": 11, \"endurance\": 13, \"strength\": 12, \"dexterity\": 15, \"intelligence\": 9, \"faith\": 8, \"arcane\": 8}, \"weapons\": [\"Uchigatana\", \"Longbow\", \"Red Thorn Roundshield\"], \"armor\": [\"Land of Reeds Helm\", \"Land of Reeds Armor (Altered)\", \"Land of Reeds Gauntlets\", \"Land of Reeds Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Arrow\", \"count\": 20}, {\"name\": \"Fire Arrow\", \"count\": 10}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Prisoner\", \"level\": 9, \"stats\": {\"vigor\": 11, \"mind\": 12, \"endurance\": 11, \"strength\": 11, \"dexterity\": 14, \"intelligence\": 14, \"faith\": 6, \"arcane\": 9}, \"weapons\": [\"Estoc\", \"Glintstone Staff\", \"Rift Shield\"], \"armor\": [\"Prisoner Iron Mask\", \"Prisoner Clothing\", \"Prisoner Trousers\"], \"talismans\": [], \"spells\": [\"Magic Glintblade\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Wretch\", \"level\": 1, \"stats\": {\"vigor\": 10, \"mind\": 10, \"endurance\": 10, \"strength\": 10, \"dexterity\": 10, \"intelligence\": 10, \"faith\": 10, \"arcane\": 10}, \"weapons\": [\"Club\"], \"armor\": [], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}], \"keepsakes\": [{\"name\": \"None\", \"items\": [], \"effect\": \"No keepsake.\"}, {\"name\": \"Crimson Amber Medallion\", \"items\": [{\"name\": \"Crimson Amber Medallion\", \"count\": 1}], \"effect\": \"Talisman that raises maximum HP by 6%.\"}, {\"name\": \"Lands Between Rune\", \"items\": [{\"name\": \"Lands Between Rune\", \"count\": 1}], \"effect\": \"Consumable that gives 3,000 runes when used.\"}, {\"name\": \"Golden Seed\", \"items\": [{\"name\": \"Golden Seed\", \"count\": 1}], \"effect\": \"Adds one use to your Flask of Crimson/Cerulean Tears, at a site of grace.\"}, {\"name\": \"Fanged Imp Ashes\", \"items\": [{\"name\": \"Fanged Imp Ashes\", \"count\": 1}], \"effect\": \"Spirit Ashes that summon Fanged Imp spirits to fight beside you.\"}, {\"name\": \"Cracked Pot\", \"items\": [{\"name\": \"Cracked Pot\", \"count\": 3}], \"effect\": \"Empty pots used to craft throwing pots.\"}, {\"name\": \"Stonesword Key\", \"items\": [{\"name\": \"Stonesword Key\", \"count\": 2}], \"effect\": \"Breaks an imp statue seal, opening sealed doors and areas.\"}, {\"name\": \"Bewitching Branch\", \"items\": [{\"name\": \"Bewitching Branch\", \"count\": 5}], \"effect\": \"Charms an enemy so it fights for you for a short time.\"}, {\"name\": \"Boiled Prawn\", \"items\": [{\"name\": \"Boiled Prawn\", \"count\": 5}], \"effect\": \"Food that raises physical damage negation for 60 seconds.\"}, {\"name\": \"Shabriri's Woe\", \"items\": [{\"name\": \"Shabriri's Woe\", \"count\": 1}], \"effect\": \"Talisman that draws enemies' attention to you.\"}], \"note\": \"Only items given at character creation. Items every class gets later (flasks, the Tarnished's Wizened Finger) aren't listed. Keepsake effects are short hand-written summaries, not the game's own text.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 10,
+            "dexterity": 16,
+            "intelligence": 10,
+            "faith": 8,
+            "arcane": 9,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":10,\"dex\":16,\"int\":10,\"fai\":8,\"arc\":9},\"assumed_stats\":{},\"usable_weapons\":29,\"top\":[{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Forked Hatchet\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":131,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":128,\"starting_classes\":[]},{\"weapon\":\"Nox Flowing Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Celebrant's Rib-Rake\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":122,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Scavenger's Curved Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":121,\"starting_classes\":[]},{\"weapon\":\"Thorned Whip\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":121,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":122,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":116,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":88,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 12,
+            "dexterity": 15,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":12,\"dex\":15,\"int\":9,\"fai\":8,\"arc\":8},\"assumed_stats\":{},\"usable_weapons\":31,\"top\":[{\"weapon\":\"Bandit's Curved Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":135,\"starting_classes\":[]},{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Uchigatana\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[\"Samurai\"]},{\"weapon\":\"Forked Hatchet\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":131,\"starting_classes\":[]},{\"weapon\":\"Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":129,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":128,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":127,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Nox Flowing Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[]},{\"weapon\":\"Celebrant's Rib-Rake\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Uchigatana\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[\"Samurai\"]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":127,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":121,\"starting_classes\":[\"Prisoner\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":121,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":117,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":87,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 11,
+            "dexterity": 14,
+            "intelligence": 14,
+            "faith": 6,
+            "arcane": 9,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":11,\"dex\":14,\"int\":14,\"fai\":6,\"arc\":9},\"assumed_stats\":{},\"usable_weapons\":30,\"top\":[{\"weapon\":\"Sword of St. Trina\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":152,\"starting_classes\":[]},{\"weapon\":\"Ivory Sickle\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Bandit's Curved Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[]},{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[]},{\"weapon\":\"Forked Hatchet\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":129,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":127,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":125,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Celebrant's Rib-Rake\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":123,\"starting_classes\":[]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":122,\"starting_classes\":[]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Prisoner\"]}],\"top_starting_weapons\":[{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":125,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Prisoner\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":115,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":86,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 9,
+            "dexterity": 13,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 14,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":9,\"dex\":13,\"int\":9,\"fai\":8,\"arc\":14},\"assumed_stats\":{},\"usable_weapons\":16,\"top\":[{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":131,\"starting_classes\":[]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":118,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Weathered Straight Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":114,\"starting_classes\":[]},{\"weapon\":\"Noble's Slender Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":113,\"starting_classes\":[]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":113,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Venomous Fang\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":108,\"starting_classes\":[]},{\"weapon\":\"Katar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":107,\"starting_classes\":[]},{\"weapon\":\"Rapier\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":107,\"starting_classes\":[]},{\"weapon\":\"Cane Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":106,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":118,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":113,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":85,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 14,
+            "dexterity": 13,
+            "intelligence": 9,
+            "faith": 9,
+            "arcane": 7,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":14,\"dex\":13,\"int\":9,\"fai\":9,\"arc\":7},\"assumed_stats\":{},\"usable_weapons\":23,\"top\":[{\"weapon\":\"Banished Knight's Halberd\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":144,\"starting_classes\":[]},{\"weapon\":\"Monk's Flamemace\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":143,\"starting_classes\":[]},{\"weapon\":\"Pest's Glaive\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":139,\"starting_classes\":[]},{\"weapon\":\"Bandit's Curved Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":128,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":123,\"starting_classes\":[]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Prisoner\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Warrior\"]}],\"top_starting_weapons\":[{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Prisoner\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":116,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":85,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 12,
+            "dexterity": 12,
+            "intelligence": 9,
+            "faith": 14,
+            "arcane": 9,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":12,\"dex\":12,\"int\":9,\"fai\":14,\"arc\":9},\"assumed_stats\":{},\"usable_weapons\":15,\"top\":[{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":131,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":125,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":114,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Weathered Straight Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":114,\"starting_classes\":[]},{\"weapon\":\"Noble's Slender Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":113,\"starting_classes\":[]},{\"weapon\":\"Venomous Fang\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":109,\"starting_classes\":[]},{\"weapon\":\"Katar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":107,\"starting_classes\":[]},{\"weapon\":\"Rapier\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":107,\"starting_classes\":[]},{\"weapon\":\"Cane Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":106,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":114,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":84,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 8,
+            "dexterity": 12,
+            "intelligence": 16,
+            "faith": 7,
+            "arcane": 9,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":8,\"dex\":12,\"int\":16,\"fai\":7,\"arc\":9},\"assumed_stats\":{},\"usable_weapons\":13,\"top\":[{\"weapon\":\"Glintstone Kris\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":137,\"starting_classes\":[]},{\"weapon\":\"Ivory Sickle\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Noble's Slender Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":112,\"starting_classes\":[]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":112,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Weathered Straight Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":112,\"starting_classes\":[]},{\"weapon\":\"Rapier\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":106,\"starting_classes\":[]},{\"weapon\":\"Cane Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":105,\"starting_classes\":[]},{\"weapon\":\"Katar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":105,\"starting_classes\":[]},{\"weapon\":\"Misericorde\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":100,\"starting_classes\":[]},{\"weapon\":\"Scorpion's Stinger\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":89,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":112,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":84,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 15,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 115 + 18 = 133\", \"Total: 133 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 15, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 115, \"bonus\": 18, \"total\": 133, \"base_exact\": 115.0, \"bonus_exact\": 18.664738410792467, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 133, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Short Spear",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 11,
+            "dexterity": 10,
+            "intelligence": 7,
+            "faith": 16,
+            "arcane": 10,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 112 + 10 = 122\", \"Total: 122 AR\"], \"weapon_id\": 16000000, \"weapon_name\": \"Short Spear\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 11, \"dex\": 10, \"int\": 7, \"fai\": 16, \"arc\": 10}, \"requirements\": {\"str\": 10, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 112, \"bonus\": 10, \"total\": 122, \"base_exact\": 112.0, \"bonus_exact\": 10.631343266019346, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 122, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Longsword",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 14,
+            "dexterity": 13,
+            "intelligence": 9,
+            "faith": 9,
+            "arcane": 7,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 110 + 15 = 125\", \"Total: 125 AR\"], \"weapon_id\": 2000000, \"weapon_name\": \"Longsword\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 14, \"dex\": 13, \"int\": 9, \"fai\": 9, \"arc\": 7}, \"requirements\": {\"str\": 10, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 110, \"bonus\": 15, \"total\": 125, \"base_exact\": 110.0, \"bonus_exact\": 15.940257583071334, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 125, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Broadsword",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 12,
+            "intelligence": 9,
+            "faith": 14,
+            "arcane": 9,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 117 + 13 = 130\", \"Total: 130 AR\"], \"weapon_id\": 2020000, \"weapon_name\": \"Broadsword\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 12, \"int\": 9, \"fai\": 14, \"arc\": 9}, \"requirements\": {\"str\": 10, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 117, \"bonus\": 13, \"total\": 130, \"base_exact\": 117.0, \"bonus_exact\": 13.358236007630198, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 130, \"spell_scaling\": {}, \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "id": "agent-best-dex-class",
+      "category": "agent",
+      "source": "calculator",
+      "gap": null,
+      "problems": [],
+      "error": null,
+      "seconds": 23.619225699920207,
+      "reply": "Samurai has the strongest starting weapon for a Dex build: Uchigatana at 133 AR, +0 and Standard affinity, with the Samurai's own stats.\n\n- Physical: 115 + 18 = 133\n- Total: 133 AR\n\nSamurai's 15 Dex meets the Uchigatana's requirement, so nothing is penalized. The next best starting weapons at their own class stats are Prophet's Short Spear and Warrior's Scimitar, both at 122.",
+      "tool_calls": [
+        {
+          "name": "get_starting_options",
+          "input": {
+            "class_name": "all"
+          },
+          "is_error": false,
+          "result": "{\"classes\": [{\"name\": \"Vagabond\", \"level\": 9, \"stats\": {\"vigor\": 15, \"mind\": 10, \"endurance\": 11, \"strength\": 14, \"dexterity\": 13, \"intelligence\": 9, \"faith\": 9, \"arcane\": 7}, \"weapons\": [\"Longsword\", \"Halberd\", \"Heater Shield\"], \"armor\": [\"Vagabond Knight Helm\", \"Vagabond Knight Armor\", \"Vagabond Knight Gauntlets\", \"Vagabond Knight Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Warrior\", \"level\": 8, \"stats\": {\"vigor\": 11, \"mind\": 12, \"endurance\": 11, \"strength\": 10, \"dexterity\": 16, \"intelligence\": 10, \"faith\": 8, \"arcane\": 9}, \"weapons\": [\"Scimitar\", \"Scimitar\", \"Riveted Wooden Shield\"], \"armor\": [\"Blue Cloth Cowl\", \"Blue Cloth Vest\", \"Warrior Gauntlets\", \"Warrior Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Hero\", \"level\": 7, \"stats\": {\"vigor\": 14, \"mind\": 9, \"endurance\": 12, \"strength\": 16, \"dexterity\": 9, \"intelligence\": 7, \"faith\": 8, \"arcane\": 11}, \"weapons\": [\"Battle Axe\", \"Large Leather Shield\"], \"armor\": [\"Champion Headband\", \"Champion Pauldron\", \"Champion Bracers\", \"Champion Gaiters\"], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Bandit\", \"level\": 5, \"stats\": {\"vigor\": 10, \"mind\": 11, \"endurance\": 10, \"strength\": 9, \"dexterity\": 13, \"intelligence\": 9, \"faith\": 8, \"arcane\": 14}, \"weapons\": [\"Great Knife\", \"Buckler\", \"Shortbow\"], \"armor\": [\"Bandit Mask\", \"Bandit Garb\", \"Bandit Manchettes\", \"Bandit Boots\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Bone Arrow (Fletched)\", \"count\": 30}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Astrologer\", \"level\": 6, \"stats\": {\"vigor\": 9, \"mind\": 15, \"endurance\": 9, \"strength\": 8, \"dexterity\": 12, \"intelligence\": 16, \"faith\": 7, \"arcane\": 9}, \"weapons\": [\"Astrologer's Staff\", \"Short Sword\", \"Scripture Wooden Shield\"], \"armor\": [\"Astrologer Hood\", \"Astrologer Robe\", \"Astrologer Gloves\", \"Astrologer Trousers\"], \"talismans\": [], \"spells\": [\"Glintstone Pebble\", \"Glintstone Arc\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Prophet\", \"level\": 7, \"stats\": {\"vigor\": 10, \"mind\": 14, \"endurance\": 8, \"strength\": 11, \"dexterity\": 10, \"intelligence\": 7, \"faith\": 16, \"arcane\": 10}, \"weapons\": [\"Short Spear\", \"Finger Seal\", \"Rickety Shield\"], \"armor\": [\"Prophet Blindfold\", \"Prophet Robe\", \"Prophet Trousers\"], \"talismans\": [], \"spells\": [\"Heal\", \"Catch Flame\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Confessor\", \"level\": 10, \"stats\": {\"vigor\": 10, \"mind\": 13, \"endurance\": 10, \"strength\": 12, \"dexterity\": 12, \"intelligence\": 9, \"faith\": 14, \"arcane\": 9}, \"weapons\": [\"Broadsword\", \"Blue Crest Heater Shield\", \"Finger Seal\"], \"armor\": [\"Confessor Hood\", \"Confessor Armor\", \"Confessor Gloves\", \"Confessor Boots\"], \"talismans\": [], \"spells\": [\"Urgent Heal\", \"Assassin's Approach\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Samurai\", \"level\": 9, \"stats\": {\"vigor\": 12, \"mind\": 11, \"endurance\": 13, \"strength\": 12, \"dexterity\": 15, \"intelligence\": 9, \"faith\": 8, \"arcane\": 8}, \"weapons\": [\"Uchigatana\", \"Longbow\", \"Red Thorn Roundshield\"], \"armor\": [\"Land of Reeds Helm\", \"Land of Reeds Armor (Altered)\", \"Land of Reeds Gauntlets\", \"Land of Reeds Greaves\"], \"talismans\": [], \"spells\": [], \"ammo\": [{\"name\": \"Arrow\", \"count\": 20}, {\"name\": \"Fire Arrow\", \"count\": 10}], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Prisoner\", \"level\": 9, \"stats\": {\"vigor\": 11, \"mind\": 12, \"endurance\": 11, \"strength\": 11, \"dexterity\": 14, \"intelligence\": 14, \"faith\": 6, \"arcane\": 9}, \"weapons\": [\"Estoc\", \"Glintstone Staff\", \"Rift Shield\"], \"armor\": [\"Prisoner Iron Mask\", \"Prisoner Clothing\", \"Prisoner Trousers\"], \"talismans\": [], \"spells\": [\"Magic Glintblade\"], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}, {\"name\": \"Wretch\", \"level\": 1, \"stats\": {\"vigor\": 10, \"mind\": 10, \"endurance\": 10, \"strength\": 10, \"dexterity\": 10, \"intelligence\": 10, \"faith\": 10, \"arcane\": 10}, \"weapons\": [\"Club\"], \"armor\": [], \"talismans\": [], \"spells\": [], \"ammo\": [], \"items\": [{\"name\": \"Memory of Grace\", \"count\": 1}]}], \"keepsakes\": [{\"name\": \"None\", \"items\": [], \"effect\": \"No keepsake.\"}, {\"name\": \"Crimson Amber Medallion\", \"items\": [{\"name\": \"Crimson Amber Medallion\", \"count\": 1}], \"effect\": \"Talisman that raises maximum HP by 6%.\"}, {\"name\": \"Lands Between Rune\", \"items\": [{\"name\": \"Lands Between Rune\", \"count\": 1}], \"effect\": \"Consumable that gives 3,000 runes when used.\"}, {\"name\": \"Golden Seed\", \"items\": [{\"name\": \"Golden Seed\", \"count\": 1}], \"effect\": \"Adds one use to your Flask of Crimson/Cerulean Tears, at a site of grace.\"}, {\"name\": \"Fanged Imp Ashes\", \"items\": [{\"name\": \"Fanged Imp Ashes\", \"count\": 1}], \"effect\": \"Spirit Ashes that summon Fanged Imp spirits to fight beside you.\"}, {\"name\": \"Cracked Pot\", \"items\": [{\"name\": \"Cracked Pot\", \"count\": 3}], \"effect\": \"Empty pots used to craft throwing pots.\"}, {\"name\": \"Stonesword Key\", \"items\": [{\"name\": \"Stonesword Key\", \"count\": 2}], \"effect\": \"Breaks an imp statue seal, opening sealed doors and areas.\"}, {\"name\": \"Bewitching Branch\", \"items\": [{\"name\": \"Bewitching Branch\", \"count\": 5}], \"effect\": \"Charms an enemy so it fights for you for a short time.\"}, {\"name\": \"Boiled Prawn\", \"items\": [{\"name\": \"Boiled Prawn\", \"count\": 5}], \"effect\": \"Food that raises physical damage negation for 60 seconds.\"}, {\"name\": \"Shabriri's Woe\", \"items\": [{\"name\": \"Shabriri's Woe\", \"count\": 1}], \"effect\": \"Talisman that draws enemies' attention to you.\"}], \"note\": \"Only items given at character creation. Items every class gets later (flasks, the Tarnished's Wizened Finger) aren't listed. Keepsake effects are short hand-written summaries, not the game's own text.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 10,
+            "dexterity": 16,
+            "intelligence": 10,
+            "faith": 8,
+            "arcane": 9,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":10,\"dex\":16,\"int\":10,\"fai\":8,\"arc\":9},\"assumed_stats\":{},\"usable_weapons\":29,\"top\":[{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Forked Hatchet\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":131,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":128,\"starting_classes\":[]},{\"weapon\":\"Nox Flowing Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Celebrant's Rib-Rake\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":122,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Scavenger's Curved Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":121,\"starting_classes\":[]},{\"weapon\":\"Thorned Whip\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":121,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":122,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":116,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":88,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 11,
+            "dexterity": 14,
+            "intelligence": 14,
+            "faith": 6,
+            "arcane": 9,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":11,\"dex\":14,\"int\":14,\"fai\":6,\"arc\":9},\"assumed_stats\":{},\"usable_weapons\":30,\"top\":[{\"weapon\":\"Sword of St. Trina\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":152,\"starting_classes\":[]},{\"weapon\":\"Ivory Sickle\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Bandit's Curved Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[]},{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[]},{\"weapon\":\"Forked Hatchet\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":129,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":127,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":125,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Celebrant's Rib-Rake\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":123,\"starting_classes\":[]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":122,\"starting_classes\":[]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Prisoner\"]}],\"top_starting_weapons\":[{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":125,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Prisoner\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":115,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":86,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 12,
+            "dexterity": 15,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":12,\"dex\":15,\"int\":9,\"fai\":8,\"arc\":8},\"assumed_stats\":{},\"usable_weapons\":31,\"top\":[{\"weapon\":\"Bandit's Curved Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":135,\"starting_classes\":[]},{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Uchigatana\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[\"Samurai\"]},{\"weapon\":\"Forked Hatchet\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":131,\"starting_classes\":[]},{\"weapon\":\"Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":129,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":128,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":127,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Nox Flowing Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[]},{\"weapon\":\"Celebrant's Rib-Rake\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Uchigatana\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[\"Samurai\"]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":127,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":121,\"starting_classes\":[\"Prisoner\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":121,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":117,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":87,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 9,
+            "dexterity": 13,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 14,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":9,\"dex\":13,\"int\":9,\"fai\":8,\"arc\":14},\"assumed_stats\":{},\"usable_weapons\":16,\"top\":[{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":131,\"starting_classes\":[]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":118,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Weathered Straight Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":114,\"starting_classes\":[]},{\"weapon\":\"Noble's Slender Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":113,\"starting_classes\":[]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":113,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Venomous Fang\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":108,\"starting_classes\":[]},{\"weapon\":\"Katar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":107,\"starting_classes\":[]},{\"weapon\":\"Rapier\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":107,\"starting_classes\":[]},{\"weapon\":\"Cane Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":106,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":118,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":113,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":85,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 14,
+            "dexterity": 13,
+            "intelligence": 9,
+            "faith": 9,
+            "arcane": 7,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":14,\"dex\":13,\"int\":9,\"fai\":9,\"arc\":7},\"assumed_stats\":{},\"usable_weapons\":23,\"top\":[{\"weapon\":\"Banished Knight's Halberd\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":144,\"starting_classes\":[]},{\"weapon\":\"Monk's Flamemace\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":143,\"starting_classes\":[]},{\"weapon\":\"Pest's Glaive\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":139,\"starting_classes\":[]},{\"weapon\":\"Bandit's Curved Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":133,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":128,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Shamshir\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":123,\"starting_classes\":[]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Prisoner\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Warrior\"]}],\"top_starting_weapons\":[{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":126,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Estoc\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Prisoner\"]},{\"weapon\":\"Scimitar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":120,\"starting_classes\":[\"Warrior\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":116,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":85,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 12,
+            "dexterity": 12,
+            "intelligence": 9,
+            "faith": 14,
+            "arcane": 9,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":12,\"dex\":12,\"int\":9,\"fai\":14,\"arc\":9},\"assumed_stats\":{},\"usable_weapons\":15,\"top\":[{\"weapon\":\"Hand Axe\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":131,\"starting_classes\":[]},{\"weapon\":\"Mantis Blade\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":125,\"starting_classes\":[]},{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":114,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Weathered Straight Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":114,\"starting_classes\":[]},{\"weapon\":\"Noble's Slender Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":113,\"starting_classes\":[]},{\"weapon\":\"Venomous Fang\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":109,\"starting_classes\":[]},{\"weapon\":\"Katar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":107,\"starting_classes\":[]},{\"weapon\":\"Rapier\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":107,\"starting_classes\":[]},{\"weapon\":\"Cane Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":106,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Short Spear\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":124,\"starting_classes\":[\"Prophet\"]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":114,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":84,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "rank_weapons",
+          "input": {
+            "focus_stat": "dex",
+            "strength": 8,
+            "dexterity": 12,
+            "intelligence": 16,
+            "faith": 7,
+            "arcane": 9,
+            "upgrade_level": 0,
+            "affinity": "Standard",
+            "two_handed": false
+          },
+          "is_error": false,
+          "result": "{\"focus_stat\":\"dex\",\"affinity\":\"Standard\",\"two_handed\":false,\"stats\":{\"str\":8,\"dex\":12,\"int\":16,\"fai\":7,\"arc\":9},\"assumed_stats\":{},\"usable_weapons\":13,\"top\":[{\"weapon\":\"Glintstone Kris\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":137,\"starting_classes\":[]},{\"weapon\":\"Ivory Sickle\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":134,\"starting_classes\":[]},{\"weapon\":\"Noble's Slender Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":112,\"starting_classes\":[]},{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":112,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Weathered Straight Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":112,\"starting_classes\":[]},{\"weapon\":\"Rapier\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":106,\"starting_classes\":[]},{\"weapon\":\"Cane Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":105,\"starting_classes\":[]},{\"weapon\":\"Katar\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":105,\"starting_classes\":[]},{\"weapon\":\"Misericorde\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":100,\"starting_classes\":[]},{\"weapon\":\"Scorpion's Stinger\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":89,\"starting_classes\":[]}],\"top_starting_weapons\":[{\"weapon\":\"Short Sword\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":112,\"starting_classes\":[\"Astrologer\"]},{\"weapon\":\"Great Knife\",\"affinity\":\"Standard\",\"upgrade_level\":0,\"attack_rating\":84,\"starting_classes\":[\"Bandit\"]}],\"note\":\"Melee weapons only. Attack rating ignores attack speed, reach, movesets and skills. Where a weapon is found isn't in this data, except starting class gear.\"}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Short Spear",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 11,
+            "dexterity": 10,
+            "intelligence": 7,
+            "faith": 16,
+            "arcane": 10,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 112 + 10 = 122\", \"Total: 122 AR\"], \"weapon_id\": 16000000, \"weapon_name\": \"Short Spear\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 11, \"dex\": 10, \"int\": 7, \"fai\": 16, \"arc\": 10}, \"requirements\": {\"str\": 10, \"dex\": 10, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 112, \"bonus\": 10, \"total\": 122, \"base_exact\": 112.0, \"bonus_exact\": 10.631343266019346, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 122, \"spell_scaling\": {}, \"warnings\": []}"
+        },
+        {
+          "name": "calculate_attack_rating",
+          "input": {
+            "weapon": "Uchigatana",
+            "affinity": "Standard",
+            "upgrade_level": 0,
+            "strength": 12,
+            "dexterity": 15,
+            "intelligence": 9,
+            "faith": 8,
+            "arcane": 8,
+            "two_handed": false,
+            "buffs": []
+          },
+          "is_error": false,
+          "result": "{\"answer_lines\": [\"Physical: 115 + 18 = 133\", \"Total: 133 AR\"], \"weapon_id\": 9000000, \"weapon_name\": \"Uchigatana\", \"affinity\": \"Standard\", \"upgrade_level\": 0, \"two_handed\": false, \"buffs\": [], \"assumed_stats\": {}, \"effective_stats\": {\"str\": 12, \"dex\": 15, \"int\": 9, \"fai\": 8, \"arc\": 8}, \"requirements\": {\"str\": 11, \"dex\": 15, \"int\": 0, \"fai\": 0, \"arc\": 0}, \"unmet_requirements\": [], \"physical\": {\"base\": 115, \"bonus\": 18, \"total\": 133, \"base_exact\": 115.0, \"bonus_exact\": 18.664738410792467, \"penalized_by\": []}, \"magic\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"fire\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"lightning\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"holy\": {\"base\": 0, \"bonus\": 0, \"total\": 0, \"base_exact\": 0.0, \"bonus_exact\": 0.0, \"penalized_by\": []}, \"total\": 133, \"spell_scaling\": {}, \"warnings\": []}"
+        }
+      ]
+    }
+  ]
+}
